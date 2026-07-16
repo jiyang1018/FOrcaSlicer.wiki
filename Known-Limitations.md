@@ -1,5 +1,3 @@
-**English** | [简体中文](Known-Limitations.zh-CN)
-
 # Known Limitations
 
 Current as of **v2.3.2-fos.8.5**.
@@ -175,10 +173,10 @@ exported this way still will not run on the machine.
 On a computer that has never had OrcaSlicer installed, dragging an STL onto the FOrcaSlicer window
 may do nothing.
 
-**Workaround:** use **File -> Import**, which always works. Alternatively, run stock OrcaSlicer once
-- this registers the Windows shell handler and permanently fixes drag-and-drop for FOrcaSlicer too.
+**Workaround:** use **File -> Import**, which always works. Running stock OrcaSlicer once may fix it
+- it appears to register the Windows shell handler - but this is not guaranteed.
 
-**Status:** installer shell registration needs investigation.
+**Status:** low priority. The cause is currently unknown.
 
 ---
 
@@ -237,5 +235,5 @@ In rough order of priority:
 | Dedicated seam geometry for CL=1 | Planned |
 | Layer-height-aware clamp on thick internal bridges | Under consideration |
 | Curved-surface Color Patch behavior | Under investigation |
-| Drag-and-drop shell registration | Needs investigation |
-| Chinese localization of this wiki | Planned once content is stable |
+| Drag-and-drop shell registration | Low priority - cause unknown |
+| Chinese localization of this wiki | Machine translated, human proof read |

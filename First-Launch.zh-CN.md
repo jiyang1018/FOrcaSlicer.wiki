@@ -1,5 +1,3 @@
-[English](First-Launch) | **简体中文**
-
 # 首次启动
 
 第一次启动 FOrcaSlicer 时，有几个一次性提示需要处理、几项设置需要选择，随后是一段设置混直径的
@@ -25,7 +23,7 @@ FOrcaSlicer 不运行 Snapmaker 的启动向导。该向导需要登录 Snapmake
 
 FOrcaSlicer 内置了 **2.3.1 发行版的 Snapmaker U1 预设**。向导能获取的东西，你都不需要。
 
-自动系统预设同步默认也是关闭的，原因相同。请保持关闭。完整解释见
+自动系统预设同步默认也是关闭的，原因相同，请保持关闭，完整解释见
 [技术护栏](Technical-Guardrails.zh-CN)。
 
 ---
@@ -66,7 +64,7 @@ Snapmaker Orca 里没有。
    外墙、内壁、填充、实心填充。
 5. 如果你使用支撑或换料塔，请在同一面板里为 **支撑/垫筏底层**、**支撑/垫筏接触面** 和
    **换料塔** 各选一种耗材。在混直径下，它们不再默默回退到挤出口 1 —— 切片器会把它们显示为
-   **空（Empty）**，并在你做出选择前拒绝切片，同时指出是哪一个留了空。（在 8.4 之前保存的项目，
+   **空（Empty）**，并在你做出选择前拒绝切片，同时指出是哪一个还没有选择。（在 8.4 之前保存的项目，
    出于同样原因，打开时这些字段可能为空。）
 
 ![设置打印流程预设与挤出口直径](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/setup_PTP.jpg)
@@ -90,23 +88,23 @@ Snapmaker Orca 里没有。
 一个特征被分配给哪个挤出口，就从那个挤出口的标签页取用线宽和速度。填入挤出口 2 - 挤出口 4 标签页的值
 即刻生效；无需先重新加载预设。
 
-逐挤出口的速度设置也许会被证明是多余的，因为 **其它层速度** 里本就为每种特征类型带有一个速度。
+逐挤出口的速度设置也许是多余的，因为 **其它层速度** 里本就为每种特征类型带有一个速度。
 这一点还需要更多测试与反馈。
 
 ![逐挤出口的打印流程预设、线宽与速度设置](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/per_nozzle_settings.jpg)
 
 > **注意：** 如果四个挤出口都是同一尺寸，以上这些都不会改变任何东西 —— 输出与单直径切片完全一致。
 
-层高和首层高度是例外 —— 它们是单一的全局设置，显示在挤出口标签页下方，受你实际使用的最小挤出口封顶。
+层高和首层高度是例外 —— 它们是单一的全局设置，显示在挤出口标签页下方，受你实际使用的最小挤出口最大、最小层高的限制。
 目前，即便外墙、内壁、填充、实心填充、支撑底层、支撑接触面或换料塔都没有分配给挤出口 1，
-一个对象默认仍会分配到挤出口 1。如果你不想在这次打印中使用挤出口 1，请到 **对象** 列表中右键单击对象，
+一个对象仍会默认分配到挤出口 1。如果你不想在这次打印中使用挤出口 1，请到 **对象** 列表中右键单击对象，
 选择 **更换耗材**，然后选 耗材 2 到 耗材 4 中的一个。
 
 ![更改对象的默认耗材](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/change_default_filament.jpg)
 
 > **关于命名的说明：** 这里耗材名和挤出口名混在一起。在没有 FullSpectrum 或 AMS 的情况下，
 > 这两个词是可以互换的 —— 它们一一对应。启用混直径后，这种对应关系会变得模糊。本次 FOS 发行版的
-> 范围是聚焦于用不同挤出口实现不同的细节层次或功能与美学目标；与 FullSpectrum 和/或 AMS 的进一步整合
+> 范围是聚焦于用不同挤出口实现不同的细节层次或功能与外观的目标；与 FullSpectrum 或 AMS 的进一步整合
 > 超出当前范围，需要更多开发者协作。
 
 ### 关于打印流程预设的说明
@@ -121,8 +119,8 @@ FOrcaSlicer 现在允许每个挤出口选择自己的打印流程预设（PRP�
 
 ## 6. 切片与打印
 
-准备就绪后，点击 **切片盘面** 或 **切片全部**。在释放打印之前，会提示你按下
-**校验挤出口尺寸（Verify nozzle sizes）** 按钮 —— 这是一道技术护栏。请确保所列的挤出口尺寸
+准备就绪后，点击 **切片盘面** 或 **切片全部**。在释放打印按钮之前，会提示你按下
+**校验挤出口尺寸（Verify nozzle sizes）** 按钮 —— 这是一道技术护栏，请确保所列的挤出口尺寸
 与你打印机上挤出口的实际排布**完全一致**（挤出口更换见 [打印前须知](Before-You-Print.zh-CN)）。
 **只有当所列排布与你的打印机完全一致时，才点击"校验挤出口尺寸"。**
 
@@ -134,7 +132,7 @@ FOrcaSlicer 现在允许每个挤出口选择自己的打印流程预设（PRP�
 
 ![被校验把守的导出 G-code 文件按钮](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/export_gcode_gate.jpg)
 
-校验通过后，**打印** 按钮即被释放。点击 **打印** 进入下一屏。
+校验通过后，**打印** 按钮即被释放，点击 **打印** 进入下一屏。
 
 ![打印按钮已释放](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/print_button.jpg)
 
@@ -142,11 +140,11 @@ FOrcaSlicer 现在允许每个挤出口选择自己的打印流程预设（PRP�
 
 ![挤出口排布不匹配错误](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/unmatched_nozzles.jpg)
 
-切换到正确的排布后，挤出口即匹配，你可以继续。
+切换到正确的排布后、挤出口匹配，则可以继续。
 
 ![挤出口排布匹配](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/matched_nozzles.jpg)
 
-在下一屏你可以校验耗材分配。这是最后一道软件保障 —— 发送打印前请确保每一项选择都正确。
+在下一屏你可以验证耗材分配，这是最后一道软件保障 —— 发送打印前请确保每一项选择都正确。
 
 ![校验耗材分配并发送打印](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/send_to_print.jpg)
 
@@ -158,5 +156,5 @@ FOrcaSlicer 现在允许每个挤出口选择自己的打印流程预设（PRP�
 ## 首次运行前拖放可能失效
 
 在一台从未安装过 OrcaSlicer 的干净机器上，把 STL 拖到 FOrcaSlicer 窗口上可能没有反应。
-通过 **文件 -> 导入** 打开文件则正常工作。运行一次原版 OrcaSlicer 会注册外壳处理程序，
-永久修复拖放。这是一个已知的安装程序问题 —— 见 [已知限制](Known-Limitations.zh-CN)。
+通过 **文件 -> 导入** 打开文件则正常工作。运行一次原版 OrcaSlicer 可能会注册外壳处理程序、
+并修复拖放。这是一个已知的安装程序问题 —— 见 [已知限制](Known-Limitations.zh-CN)。

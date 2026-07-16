@@ -1,5 +1,3 @@
-**English** | [简体中文](Technical-Guardrails.zh-CN)
-
 # Technical Guardrails
 
 FOrcaSlicer deliberately blocks, disables, or auto-corrects a handful of things. None of them are
@@ -119,7 +117,7 @@ refuses to slice until you choose a filament - naming which dropdown is blank.
 **Why:** "Default" means *whichever filament is already loaded prints this*. Under mixed nozzles that
 is not a safe choice. Support paths are generated once, at slicing time, with a single flow; the tool
 is not chosen until G-code export, where it can be reassigned onto already-generated extrusions that
-nothing re-renders. A path built for a 0.2 mm tip could be handed to a 0.8 mm tip. Silently landing
+nothing re-renders. A path built for a 0.2 mm nozzle could be handed to a 0.8 mm nozzle. Silently landing
 on Nozzle 1 is exactly the bug this guard prevents, so the field is deliberately **not** auto-filled.
 
 On a uniform-nozzle machine "Default" behaves exactly as before, and none of this appears. Projects

@@ -1,6 +1,6 @@
 ### FOrcaSlicer
 
-[Home](Home) · [首页](Home.zh-CN)
+[Home](Home)
 
 **Getting started**
 
@@ -22,6 +22,7 @@
 ---
 
 ### 简体中文
+[首页](Home.zh-CN)
 
 **开始使用**
 

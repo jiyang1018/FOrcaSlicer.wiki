@@ -1,5 +1,3 @@
-**English** | [简体中文](OW-IW-Split.zh-CN)
-
 # Outer Wall / Inner Wall Split
 
 ## The Problem With "Walls"
@@ -25,7 +23,7 @@ As of 8.5, each feature is also printed at the line width and speed of the nozzl
 
 ## The Gear Example
 
-Gears are the clearest case for the split. The tooth flank is a precision surface - involute accuracy and finish determine whether a gear meshes smoothly or binds - and everything behind the flank is structure. A single gear is a weak test, though: real work means a set of them, and a full plate is exactly where slicing time gets expensive. The test print below is **three copies of the same seven-gear set**.
+Gears are the clearest case for the split. The tooth flank is a precision surface - involute accuracy and finish determine whether a gear meshes smoothly or binds - and everything behind the flank is structure. A single gear is a weak test, though: real work means a set of them, and slicing a full plate is exactly where print time actually means something. The test print below is **three copies of the same seven-gear set**.
 
 **Download: [1M_gear_group.STL](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/1M_gear_group.STL)**
 
@@ -43,7 +41,7 @@ This is where the split stops being a speed argument and becomes an engineering 
 
 A gear wants two different things from its material. The **tooth flank** wants lubricity - it is a sliding contact surface, and a slippery material runs cooler, quieter, and longer. Pure nylon (PA) is excellent at this. Everything **behind** the flank wants stiffness - a tooth that deflects under load loses its involute profile no matter how accurately it was printed. Carbon-fiber-filled nylon (PA-CF) is far more rigid, and far worse as a bearing surface.
 
-Stock forces you to pick one. FOrcaSlicer lets you have both: **PA on the outer wall, PA-CF on everything behind it.** The tooth is slippery where it touches another tooth, and stiff everywhere else.
+You can only pick one for wall in stock. FOrcaSlicer lets you have both: **PA on the outer wall, PA-CF on everything behind it.** The tooth is slippery where it touches another tooth, and stiff everywhere else.
 
 > **Note on the test print:** the prints below use **PETG on the wall and PETG-CF on everything else**, standing in for PA and PA-CF. This is a preset limitation, not a printer one - Snapmaker's U1 presets only ship PA-family materials for the 0.4 mm nozzle, even though the other nozzles can print them perfectly well. The structural point is identical.
 
@@ -58,7 +56,7 @@ Two stock, two FOrcaSlicer:
 
 The two middle columns are the point. **The tooth profile is identical to the all-0.2 print** - the outer wall is still laid down by the 0.2 mm nozzle, so the flanks are unchanged. But the print finishes in roughly five hours instead of eight and a half, because everything behind the flank is being laid down by a nozzle two or three times wider. And the two middle columns are faster *even with a wipe tower enabled* - the tool changes a mixed-nozzle print requires do not eat the saving.
 
-The all-0.4 column is the honest comparison for that time saving: yes, it is faster still - and it is the column where the teeth visibly lose definition. A 0.2 mm nozzle is still better at rendering the tooth tip fillet and the relief, simply because of the resolution it can put down. FOrcaSlicer gets you most of the speed of the coarse print with none of the surface cost.
+The all-0.4 column is the honest comparison for that time saving: yes, it is faster still - and it is the column where the teeth visibly lose definition. A 0.2 mm nozzle is still better at rendering the tooth tip fillet and the relief, simply because of the resolution it can put down. FOrcaSlicer gets you most of the speed of the slightly coarse print with none of the surface cost.
 
 And there is a second win the clock does not show. Because the carbon-filled material is available to the **inner wall** in the FOrcaSlicer prints, the teeth in those two columns should end up **more rigid than the stock prints** - which are pure PA all the way through, flank and core alike. The FOS gears are not merely faster versions of the same part. They are a better part.
 

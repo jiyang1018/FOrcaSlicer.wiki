@@ -1,5 +1,3 @@
-**English** | [简体中文](Color-Patch.zh-CN)
-
 # Color Patch
 
 ## Color Is a Surface, Not a Volume
@@ -43,7 +41,7 @@ Color Patch solves it by changing the geometry of the relationship. Build the sa
 | **Red inlays** | Clear red PETG | Original |
 | **Infill** | Base material, decorative pattern | - |
 
-Now the black TPU grip is not a region *beside* the handle - it is a shell **wrapping** a metallic PETG core. It is held on mechanically, by geometry, not by a chemical bond that was never going to form. The grip is soft to hold and structurally sound. The translucent blue edge glows in low light while still showing the metallic core through it. The red parts, left in Original mode as solid volumes, read as gem inserts rather than as surface paint - which is exactly what you want them to be. And the infill pattern, visible through the translucent regions, becomes part of the design.
+Now the black TPU grip is not a region *beside* the handle - it is a shell **wrapping** a metallic PETG core. It is held on mechanically, by geometry, not by a thermal bond that was never going to form. The grip is soft to hold and structurally sound. The translucent blue edge glows in low light while still showing the metallic core through it. The red parts, left in Original mode as solid volumes, read as gem inserts rather than as surface paint - which is exactly what you want them to be. And the infill pattern, visible through the translucent regions, becomes part of the design.
 
 The print is now functional and purposeful, not just multicolored. **None of this requires different nozzle sizes** - every part of it works with four identical nozzles. It is Color Patch mode alone.
 

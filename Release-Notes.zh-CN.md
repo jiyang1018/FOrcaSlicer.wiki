@@ -1,5 +1,3 @@
-[English](Release-Notes) | **简体中文**
-
 # 版本说明
 
 每一个 FOrcaSlicer 版本，连同它的说明和下载，都发布在 Releases 页面：

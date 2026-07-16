@@ -1,5 +1,3 @@
-[English](Download-and-Install) | **简体中文**
-
 # 下载与安装
 
 ## 下载
@@ -30,12 +28,12 @@
 
 ### "Windows 已保护你的电脑"
 
-运行安装程序时，Windows 会弹出 SmartScreen 警告。点击 **更多信息**，然后
+运行安装程序时，Windows 会弹出 SmartScreen 警告，点击 **更多信息**，然后
 **仍要运行**。
 
 ![FOrcaSlicer 安装程序的 Windows Defender 警告](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/microsoft_defendder_FOS_warning.jpg)
 
-这并非 FOrcaSlicer 特有。Snapmaker Orca 自己的安装程序也会产生同样的警告：
+这并非 FOrcaSlicer 特有，Snapmaker Orca 自己的安装程序也会产生同样的警告：
 
 ![Snapmaker Orca 安装程序的 Windows Defender 警告](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/microsoft_defendder_SOS_warning.jpg)
 

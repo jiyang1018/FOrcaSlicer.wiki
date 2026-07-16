@@ -1,5 +1,3 @@
-**English** | [简体中文](First-Launch.zh-CN)
-
 # First Launch
 
 The first time you start FOrcaSlicer there are a few one-time prompts to clear and a couple of
@@ -177,5 +175,5 @@ nozzle selection, hot end replacement, and firmware configuration.
 
 On a clean machine that has never had OrcaSlicer installed, dragging an STL onto the FOrcaSlicer
 window may do nothing. Opening the file from **File -> Import** works normally. Running stock
-OrcaSlicer once registers the shell handler and fixes drag-and-drop permanently. This is a known
+OrcaSlicer once registers the shell handler and might fix drag-and-drop. This is a known
 installer issue - see [Known Limitations](Known-Limitations).
