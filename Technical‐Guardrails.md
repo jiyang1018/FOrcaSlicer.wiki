@@ -110,9 +110,9 @@ Mixed mode switches itself on.
 interface**, and **Wipe tower** dropdowns show **"Empty"** instead of "Default", and the slicer
 refuses to slice until you choose a filament - naming which dropdown is blank.
 
-![Empty wipe tower filament error](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/main/docs/wiki-images/empty_wipe_tower_filament_error.jpg)
+![Empty wipe tower filament error](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/empty_wipe_tower_filament_error.jpg)
 
-![Empty support base and interface filament error](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/main/docs/wiki-images/empty_support_base_interface_error.jpg)
+![Empty support base and interface filament error](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/empty_support_base_interface_error.jpg)
 
 **Why:** "Default" means *whichever filament is already loaded prints this*. Under mixed nozzles that
 is not a safe choice. Support paths are generated once, at slicing time, with a single flow; the tool
@@ -168,16 +168,16 @@ global setting, shown below the per-nozzle tabs. If your input value is outside 
 range of the smallest nozzle diameter in use, you get an auto-adjust prompt. That range is set in the
 PTP, and is usually 0.3x to 0.7x of the nozzle diameter.
 
-![Entering a layer height value](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/main/docs/wiki-images/input_layer_height.jpg)
+![Entering a layer height value](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/input_layer_height.jpg)
 
 If you choose **Adjust**, the value is set to the lowest or highest bound of the range.
 
-![Layer height auto-adjusted to the nearest bound](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/main/docs/wiki-images/auto_adjusted_layer_height.jpg)
+![Layer height auto-adjusted to the nearest bound](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/auto_adjusted_layer_height.jpg)
 
 If your input is larger than the smallest nozzle diameter in use, you get an error that refuses to
 print.
 
-![Layer height exceeding the nozzle diameter is rejected](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/main/docs/wiki-images/exceed_nozzle_diameter.jpg)
+![Layer height exceeding the nozzle diameter is rejected](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/exceed_nozzle_diameter.jpg)
 
 **Why:** Today, the object is sliced on a single layer grid. Every nozzle prints on that grid. The
 grid's spacing must be printable by every nozzle using it - which means the smallest one in use sets
