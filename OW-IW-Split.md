@@ -1,3 +1,5 @@
+**English** | [简体中文](OW-IW-Split.zh-CN)
+
 # Outer Wall / Inner Wall Split
 
 ## The Problem With "Walls"

@@ -1,3 +1,5 @@
+**English** | [简体中文](Color-Patch.zh-CN)
+
 # Color Patch
 
 ## Color Is a Surface, Not a Volume

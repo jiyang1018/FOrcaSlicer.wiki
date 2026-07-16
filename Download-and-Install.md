@@ -1,3 +1,5 @@
+**English** | [简体中文](Download-and-Install.zh-CN)
+
 # Download and Install
 
 ## Download

@@ -1,3 +1,5 @@
+**English** | [简体中文](Before-You-Print.zh-CN)
+
 # Before You Print
 
 Before you slice or print, make sure every head is fitted with the **correct type of nozzle at the

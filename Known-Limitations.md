@@ -1,3 +1,5 @@
+**English** | [简体中文](Known-Limitations.zh-CN)
+
 # Known Limitations
 
 Current as of **v2.3.2-fos.8.5**.

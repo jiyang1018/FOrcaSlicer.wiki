@@ -1,3 +1,5 @@
+**English** | [简体中文](Technical-Guardrails.zh-CN)
+
 # Technical Guardrails
 
 FOrcaSlicer deliberately blocks, disables, or auto-corrects a handful of things. None of them are

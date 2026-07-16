@@ -1,3 +1,5 @@
+**English** | [简体中文](First-Launch.zh-CN)
+
 # First Launch
 
 The first time you start FOrcaSlicer there are a few one-time prompts to clear and a couple of

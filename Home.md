@@ -1,3 +1,5 @@
+**English** | [简体中文](Home.zh-CN)
+
 # FOrcaSlicer
 
 ## Read First

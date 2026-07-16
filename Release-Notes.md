@@ -1,3 +1,5 @@
+**English** | [简体中文](Release-Notes.zh-CN)
+
 # Release Notes
 
 Every FOrcaSlicer release, with its notes and downloads, is published on the Releases page:
