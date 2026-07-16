@@ -19,8 +19,7 @@
 
 - **打印机：** Snapmaker U1。FOrcaSlicer 未在任何其它机器上测试。
 - **操作系统：** Windows 10 或 11，64 位。
-- FOrcaSlicer 可与 Snapmaker Orca 并存而不冲突 —— 它使用自己的设置目录
-  `%APPDATA%\FOrcaSlicer\`。
+- FOrcaSlicer 可与 Snapmaker Orca 并存而不冲突——它使用自己的设置目录 `%APPDATA%\FOrcaSlicer\`。
 
 ---
 
@@ -28,8 +27,7 @@
 
 ### "Windows 已保护你的电脑"
 
-运行安装程序时，Windows 会弹出 SmartScreen 警告，点击 **更多信息**，然后
-**仍要运行**。
+运行安装程序时，Windows 会弹出 SmartScreen 警告，点击**更多信息**，然后**仍要运行**。
 
 ![FOrcaSlicer 安装程序的 Windows Defender 警告](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/microsoft_defendder_FOS_warning.jpg)
 
@@ -43,19 +41,16 @@
 
 ![FOrcaSlicer 安装程序路径选择](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/FOS_install_path.jpg)
 
-你可以自由更改 —— 但请**让它与 Snapmaker Orca 的安装目录分开**。二者是相互独立的应用程序，
-不应共用同一个文件夹。
+你可以自由更改——但请**让它与 Snapmaker Orca 的安装目录分开**。二者是相互独立的应用程序，不应共用同一个文件夹。
 
 ---
 
 ## 下一步
 
-装好 FOrcaSlicer 后，继续阅读 [首次启动](First-Launch.zh-CN)，了解一次性的首次运行提示，
-以及如何设置混直径。
+装好 FOrcaSlicer 后，继续阅读 [首次启动](First-Launch.zh_CN)，了解一次性的首次运行提示，以及如何设置混直径。
 
 ---
 
 ## 卸载
 
-使用 **添加或删除程序**，或运行安装目录中的卸载程序。`%APPDATA%\FOrcaSlicer\` 中的设置会被保留；
-删除该文件夹即可移除所有预设与偏好设置。
+使用**添加或删除程序**，或运行安装目录中的卸载程序。`%APPDATA%\FOrcaSlicer\` 中的设置会被保留；删除该文件夹即可移除所有预设与偏好设置。

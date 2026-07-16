@@ -22,21 +22,22 @@
 ---
 
 ### 简体中文
-[首页](Home.zh-CN)
+
+[首页](Home.zh_CN)
 
 **开始使用**
 
-- [下载与安装](Download-and-Install.zh-CN)
-- [首次启动](First-Launch.zh-CN)
-- [打印前须知](Before-You-Print.zh-CN)
+- [下载与安装](Download-and-Install.zh_CN)
+- [首次启动](First-Launch.zh_CN)
+- [打印前须知](Before-You-Print.zh_CN)
 
 **功能**
 
-- [外墙 / 内壁拆分](OW-IW-Split.zh-CN)
-- [仅外壳着色](Color-Patch.zh-CN)
+- [外墙 / 内壁拆分](OW-IW-Split.zh_CN)
+- [仅外壳着色](Color-Patch.zh_CN)
 
 **参考**
 
-- [技术护栏](Technical-Guardrails.zh-CN)
-- [已知限制](Known-Limitations.zh-CN)
-- [版本说明](Release-Notes.zh-CN)
+- [技术护栏](Technical-Guardrails.zh_CN)
+- [已知限制](Known-Limitations.zh_CN)
+- [版本说明](Release-Notes.zh_CN)
