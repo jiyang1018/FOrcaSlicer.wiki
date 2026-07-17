@@ -4,6 +4,6 @@ Every FOrcaSlicer release, with its notes and downloads, is published on the Rel
 
 > https://github.com/jiyang1018/FOrcaSlicer/releases
 
-The current release is **v2.3.2-fos.8.5**.
+The current release is **v2.3.2-fos.8.5.1**.
 
 See [Known Limitations](Known-Limitations) for what does not work yet, and [Download and Install](Download-and-Install) to get started.
