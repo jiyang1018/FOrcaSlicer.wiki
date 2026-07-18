@@ -19,7 +19,7 @@ When you paint a face of a model in a multi-material slicer, the slicer does som
 
 The most interesting thing Color Patch unlocks has nothing to do with color. It is that the shell and the core can be **different materials**.
 
-Consider an axe prop - the **Star Orbit Judgment Axe**, a model by *Ted_k* on MakerWorld ([source](https://makerworld.com/en/models/2332850-star-orbit-judgment-axe)).
+Consider an axe prop - the **Star Orbit Judgment Axe**, a model by *Ted_k* on MakerWorld ([source 1](https://makerworld.com/en/models/2332850), [source 2](https://makerworld.com.cn/zh/models/2090778)).
 
 ![Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/Star_Orbit_Judgment_Axe.jpg)
 
@@ -51,7 +51,7 @@ The print is now functional and purposeful, not just multicolored. **None of thi
 
 Take a character model with a thin legging. Paint it black in Original mode and the painted region uses black filament *all the way through* - the leg inside the legging is a solid black volume, with no skin-colored filament in there at all. The legging is not clothing on a leg; it is a "solid" black leg. Color Patch changes what the paint means: paint the legging with a **translucent** filament - and, if you want, print that filament on a 0.2 mm nozzle for a thinner shell - then set CL to 1 or more until you get the amount of see-through you want. Now the legging really is a layer *over* a skin-colored leg, and the skin reads through it the way fabric behaves in reality.
 
-*Anime girl figure*, a model by *I know U* on MakerWorld ([source](https://makerworld.com/en/models/2598006-anime-girl-figure#profileId-2866791)).
+*Anime girl figure*, a model by *I know U* on MakerWorld ([source 1](https://makerworld.com/en/models/2598006-anime-girl-figure#profileId-2866791), [source 2](https://makerworld.com.cn/zh/models/2329103)).
 
 | ![painted character](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted.jpg) | ![original mode result](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_original.jpg) | ![color patch result](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_color_patch.jpg) |
 |---|---|---|

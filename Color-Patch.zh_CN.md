@@ -19,7 +19,7 @@
 
 仅外壳着色解锁的最有意思的东西，与颜色毫无关系。那就是外壳和内核可以是**不同的材料**。
 
-设想一把道具斧头—— **Star Orbit Judgment Axe**，MakerWorld 上 *Ted_k* 的一个模型（[来源](https://makerworld.com/en/models/2332850-star-orbit-judgment-axe)）。
+设想一把道具斧头—— **Star Orbit Judgment Axe**，MakerWorld 上 *Ted_k* 的一个模型（[来源1](https://makerworld.com/en/models/2332850)，[来源2](https://makerworld.com.cn/zh/models/2090778)）。
 
 ![Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/Star_Orbit_Judgment_Axe.jpg)
 
@@ -51,7 +51,7 @@
 
 拿一个穿薄裤袜的角色模型来举例，在原始模式（Original）下把它涂成黑色，涂色区域会*从里到外*用黑色耗材——裤袜里的腿是一整块黑色实体，里面根本没有肤色耗材。这条裤袜不是腿上的衣物，而是一条"实心"黑腿。仅外壳着色（Color Patch）改变了涂色的含义：用**半透明**耗材涂裤袜——如果愿意的话还可以用 0.2 mm 挤出口打印该耗材以获得更薄的外壳——然后把 CL 设为 1 或更大，直到你得到想要的透色程度。现在这条裤袜真的是覆在肤色腿*之上*的一层，肤色透过它显现，就像织物在现实中的表现一样。
 
-*Anime girl figure*，MakerWorld 上 *I know U* 的一个模型（[来源](https://makerworld.com/en/models/2598006-anime-girl-figure#profileId-2866791)）。
+*Anime girl figure*，MakerWorld 上 *I know U* 的一个模型（[来源1](https://makerworld.com/en/models/2598006)，[来源2](https://makerworld.com.cn/zh/models/2329103)）。
 
 | ![已涂色的角色](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted.jpg) | ![原始模式结果](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_original.jpg) | ![仅外壳着色结果](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_color_patch.jpg) |
 |---|---|---|
