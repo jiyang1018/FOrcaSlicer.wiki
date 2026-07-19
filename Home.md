@@ -10,7 +10,7 @@
 
 **Flexible OrcaSlicer** - a fork of Snapmaker OrcaSlicer for the Snapmaker U1, built around one idea: the U1 has four independent print heads, so stop making them all do the same job.FOrcaSlicer lets each of the four heads carry a different nozzle diameter and take a different role in the print - a fine nozzle on the visible outer wall, a coarse nozzle on everything behind it, and painted color applied as a surface layer instead of a solid volume of filament.
 
-**Current release: v2.3.2-fos.8.5.1.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+**Current release: v2.3.2-fos.8.5.2.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
 
 ---
 
