@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.5.2**.
+Current as of **v2.3.2-fos.8.5.3**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 

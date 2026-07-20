@@ -6,8 +6,8 @@ Builds are published on the **Releases** page of the repository. Two Windows pac
 
 | Package | File | Use when |
 |---|---|---|
-| **Installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.5.2.exe` | Normal use. Registers file associations and creates a desktop shortcut. |
-| **Portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.5.2.zip` | Running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
+| **Installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.5.3.exe` | Normal use. Registers file associations and creates a desktop shortcut. |
+| **Portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.5.3.zip` | Running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
 
 > **Download link:** https://github.com/jiyang1018/FOrcaSlicer/releases
 
