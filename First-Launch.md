@@ -52,13 +52,17 @@ and select Snapmaker U1.
 
 ## 5. Setting Up Mixed Nozzles
 
-1. Select a **Snapmaker U1** printer preset.
-2. In the sidebar **Nozzle** panel, switch **Mixed mode** on.
-3. Set each of Nozzle 1 - Nozzle 4 to its physical diameter (0.2 / 0.4 / 0.6 / 0.8 mm).
-4. Assign roles in **Print Settings -> Multimaterial -> Filament for Features**: Outer walls, Inner walls, Infill, Solid infill.
-5. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower** in the same panel. Under mixed nozzles these no longer fall back to Nozzle 1 silently - the slicer shows them as **Empty** and refuses to slice until you choose, naming the one that is blank. (Projects saved before 8.4 may open with these fields blank for the same reason.)
+**Please follow the steps below carefully:**
+
+1. In the sidebar **Nozzle** panel, switch **Mixed mode** on and confirm you want to continue with Mixed mode. Set each of Nozzle 1 - Nozzle 4 to its physical diameter (0.2 / 0.4 / 0.6 / 0.8 mm in this example).
+2. Open **Printer setting** window.
+3. Click **Save current Machine** next to printer preset (PTP) dropdown.
+4. Input a PTP name reflecting your nozzle arrangement (recommended), and click **OK**.
 
 ![Setting up the process preset and nozzle diameters](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/setup_PTP.jpg)
+
+5. Assign roles in **Print Settings -> Multimaterial -> Filament for Features**: Outer walls, Inner walls, Infill, Solid infill.
+6. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower** in the same panel. Under mixed nozzles these no longer fall back to Nozzle 1 silently - the slicer shows them as **Empty** and refuses to slice until you choose, naming the one that is blank. (Projects saved before 8.4 may open with these fields blank for the same reason.)
 
 With **Mixed mode on**, each nozzle is independent - set four different diameters and assign each feature to whichever nozzle suits it.
 
