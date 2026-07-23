@@ -84,7 +84,13 @@ Per-nozzle speed settings may turn out to be redundant, since **Other layer spee
 
 > **Note:** If all four nozzles are the same size, none of this changes anything - output is identical to a single-diameter slice.
 
-Layer height and initial layer height are the exception - they are a single global setting shown below the nozzle tabs, bounded by the smallest nozzle you actually use. Currently Nozzle 1 is assigned to an object by default, even when none of outer wall, inner wall, infill, solid infill, support base, support interface, or prime tower is assigned to Nozzle 1. If you do not wish to use Nozzle 1 for the print, go to the **Objects** list, right-click the object, choose **Change Filament**, and pick one of Filament 2 to Filament 4.
+Layer height and initial layer height are the exception - they are a single global setting shown below the nozzle tabs, bounded by the smallest nozzle you actually use. New objects follow the current **Print Settings -> Multimaterial -> Filament for Features** assignment (Outer walls, Inner walls, Infill, Solid infill). To put a whole object on a single filament instead, there are two ways.
+
+Click **View all object's settings** (next to the **Advanced** toggle); in the **Object/part setting** window, open the **Filament** dropdown and choose one:
+
+![Assigning one filament to an object in the object settings window](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/all_object_settings.jpg)
+
+Or open the **Objects** list, right-click the object, and choose a filament from the **Unify Object Filaments** menu.
 
 ![Changing an object's default filament](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/change_default_filament.jpg)
 

@@ -98,7 +98,7 @@ FOrcaSlicer 把**墙壁**拆分为两个可独立分配的特征：
 
 如果需要拆分配置，在打印流程设置中打开**高级模式**，然后转到**多材料 -> 各特征的耗材**。
 
-![混直径下的各特征耗材](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/features_with_mixed_nozzle.jpg)
+![混直径下的各特征耗材](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/features_with_mixed_nozzle_zh_CN.jpg)
 
 | 设置 | 说明 |
 |---|---|

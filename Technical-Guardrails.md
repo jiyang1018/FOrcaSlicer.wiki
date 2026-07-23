@@ -50,7 +50,7 @@ The guard compares the selected painting extruder against the extruder assigned 
 
 **What you see:** Each nozzle carries its own process preset (PRP). Rather than a single dropdown filtered by Nozzle 1's diameter, the **Quality** and **Speed** pages give each nozzle its own tab, and every feature is sliced with the line width and speed of the nozzle that prints it.
 
-**Where Nozzle 1 can still lead:** a newly added object is assigned to Filament 1 / Nozzle 1 by default. While it sits on the default, Nozzle 1 counts as "in use" even if none of your features are assigned to it - so it can still pull down the shared layer-height ceiling and behave like the dominant setting. Change the object's filament away from the default - **Objects** list, right-click the object, **Change Filament**, and pick Filament 2 to 4 - and Nozzle 1 is no longer dominant. The steps are in [First Launch](First-Launch).
+**An object's filament is its outer wall:** an object always carries a concrete filament - its **outer wall** - and its features otherwise follow the global **Filament for Features** assignment. There is no separate object "default"/"Global" fallback, so nothing silently pulls an unused nozzle into the print. To put a whole object on one filament, right-click it in the **Objects** list and choose **Unify Object Filaments** (or set it from the object settings window). The steps are in [First Launch](First-Launch).
 
 **Why:** Line width and speed are now resolved per nozzle (as of 8.5). Layer height and initial layer height are the exception - they stay a single global value bounded by the smallest nozzle in use, covered in the section below and in [Known Limitations](Known-Limitations).
 

@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.5.3**.
+Current as of **v2.3.2-fos.8.5.5**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -11,7 +11,7 @@ This is a complete list, including items with no fix scheduled. Where a workarou
 ### Layer height is shared across all four nozzles
 Layer height and initial layer height are a single global setting. All nozzles print on one layer grid, and the grid is bounded by the **smallest nozzle you actually use** - so you cannot ask a 0.2 mm tip to lay a 0.6 mm layer. A 0.2 mm outer wall nozzle forces the whole print to a fine layer height even though the 0.8 mm nozzle could lay much thicker layers. The limit follows your assignments: use only larger nozzles and the allowed range opens up.
 
-Note that the object's own filament counts as "used" too. If the allowed layer height looks too low, check the filament assigned to the object in the object list, not just the feature dropdowns - an object still sitting on the 0.2 mm nozzle keeps the ceiling low even if every feature is assigned elsewhere.
+Note that a per-object filament counts too - an object's filament is its **outer wall**. If the allowed layer height looks too low, check each object's filament in the object list, not just the **Filament for Features** dropdowns - an object whose outer wall is on the 0.2 mm nozzle keeps the ceiling low even if the global assignments all use larger nozzles.
 
 **Impact:** the speed benefit of a large infill nozzle is capped. You get the wider line and the faster speed, but not the taller layer.
 
@@ -92,15 +92,6 @@ Occasionally, a newly painted object does not reflect a mode change until you to
 ---
 
 ## Presets and UI
-
-### New objects default to Filament 1 (Nozzle 1)
-Each nozzle now carries its own process preset (PRP), so line width and speed resolve from the nozzle that prints each feature - Nozzle 1 is no longer the dominant setting. One residual remains: a newly added object is assigned to **Filament 1 / Nozzle 1** by default. While it sits there, Nozzle 1 counts as "in use" even if none of your features are assigned to it, which can pull down the shared layer-height ceiling.
-
-**Workaround:** if you do not want Nozzle 1 involved, change the object's filament in the object list (right-click the object -> **Change Filament** -> Filament 2 to 4).
-
-**Status:** UI behavior. The underlying per-nozzle preset selection works as of 8.5.
-
----
 
 ### New printer presets inherit a single layer-height range
 When you create a printer preset (PTP), FOrcaSlicer inherits one layer-height range from the base preset by nozzle size, rather than deriving it per nozzle. An inherited range that is wider or narrower than the nozzle can actually print will drive the auto-adjust prompt, or the hard limit, at slice time.

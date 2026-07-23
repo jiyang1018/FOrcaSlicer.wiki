@@ -6,8 +6,8 @@
 
 | 包 | 文件 | 适用场景 |
 |---|---|---|
-| **安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.5.3.exe` | 常规使用。会注册文件关联并创建桌面快捷方式。 |
-| **便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.5.3.zip` | 从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
+| **安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.5.5.exe` | 常规使用。会注册文件关联并创建桌面快捷方式。 |
+| **便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.5.5.zip` | 从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
 
 > **下载链接：** https://github.com/jiyang1018/FOrcaSlicer/releases
 
