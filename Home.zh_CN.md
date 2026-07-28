@@ -10,7 +10,7 @@
 
 **Flexible OrcaSlicer** —— Snapmaker OrcaSlicer 面向 Snapmaker U1 的一个分支，核心理念只有一个： U1 有四个独立的工作头，别再让它们做同样的事。FOrcaSlicer 让四个工作头各自搭载不同的挤出口直径、在打印中承担不同的角色——用细口打印可见的外墙，用粗口打印其它，把涂色作为表层而非整块耗材实体来施加。
 
-**当前版本：v2.3.2-fos.8.5.5。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
+**当前版本：v2.3.2-fos.8.5.6。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
 
 ---
 

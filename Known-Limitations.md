@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.5.5**.
+Current as of **v2.3.2-fos.8.5.6**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -93,6 +93,13 @@ Occasionally, a newly painted object does not reflect a mode change until you to
 
 ## Presets and UI
 
+### Nozzle tabs show only one tab after adding a U1 preset
+After you add a U1 printer preset, the per-nozzle notebook shows only one tab. Clicking away to another settings page and back populates the rest.
+
+**Workaround:** click to another page and back. **Status:** cosmetic; the presets are created correctly.
+
+---
+
 ### New printer presets inherit a single layer-height range
 When you create a printer preset (PTP), FOrcaSlicer inherits one layer-height range from the base preset by nozzle size, rather than deriving it per nozzle. An inherited range that is wider or narrower than the nozzle can actually print will drive the auto-adjust prompt, or the hard limit, at slice time.
 
@@ -136,11 +143,29 @@ The Snapmaker U1 firmware does not yet support printing with mixed nozzle sizes.
 
 ## Platform
 
-### Windows only
-There is no macOS or Linux build.
+### No Linux build
+Windows and macOS builds are provided - the macOS build is a universal Intel + Apple Silicon DMG (macOS 12 Monterey or later). There is no Linux build yet; build from source.
 
 ### Snapmaker U1 only
 FOrcaSlicer is not tested against, and not intended for, any other printer.
+
+---
+
+## macOS
+
+### The app is unsigned and unnotarized
+The project has no Apple Developer certificate, so macOS blocks the first launch with "FOrcaSlicer can't be opened because Apple cannot check it for malicious software." The download is not damaged.
+
+**Workaround:** after moving the app to Applications, clear the quarantine flag once - `xattr -dr com.apple.quarantine "/Applications/FOrcaSlicer.app"` - or open it via **System Settings -> Privacy & Security -> Open Anyway** (the Control-click bypass was removed in macOS 15). See [Download and Install](Download-and-Install).
+
+**Status:** blocked on an Apple Developer certificate.
+
+### Dark mode can render light-on-light on first launch
+In dark mode, the notebook and nozzle-diameter labels can show as light text on a light-grey background the first time the app starts.
+
+**Workaround:** switch the system appearance to light and back to dark - it corrects for the session.
+
+**Status:** cosmetic, macOS only. The app reads the system appearance before its window exists and does not re-check it.
 
 ---
 
