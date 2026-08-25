@@ -21,17 +21,17 @@ The most interesting thing Color Patch unlocks has nothing to do with color. It 
 
 Consider an axe prop - the **Star Orbit Judgment Axe**, a model by *Ted_k* on MakerWorld ([source 1](https://makerworld.com/en/models/2332850), [source 2](https://makerworld.com.cn/zh/models/2090778)).
 
-![Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/Star_Orbit_Judgment_Axe.jpg)
+![Star Orbit Judgment Axe](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/Star_Orbit_Judgment_Axe.jpg)
 
 Assume you want to give it more color and texture by painting it roughly as shown here: a gray body, a black grip along the handle, a blue blade edge, and red accents set into the head and handle.
 
 Say you want the grip to be soft-touch TPU and the body to be rigid PETG. In Original mode you cannot do this. Paint the grip TPU and the handle PETG and each one occupies a solid region sitting next to the other - and TPU does not fuse to PETG. The two regions simply will not stay together. The part delaminates along the boundary you painted. Also the blue edge will be a solid edge by itself, and this axe loses its gray edge.
 
-![Star Orbit Judgment Axe sliced with Original](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/axe_sliced_original.jpg)
+![Star Orbit Judgment Axe sliced with Original](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/axe_sliced_original.jpg)
 
 Color Patch solves it by changing the geometry of the relationship. Build the same axe like this:
 
-![Star Orbit Judgment Axe sliced with Color Patch](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/axe_sliced_color_patch.jpg)
+![Star Orbit Judgment Axe sliced with Color Patch](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/axe_sliced_color_patch.jpg)
 
 | Region | Material | Mode |
 |---|---|---|
@@ -53,7 +53,7 @@ Take a character model with a thin legging. Paint it black in Original mode and 
 
 *Anime girl figure*, a model by *I know U* on MakerWorld ([source 1](https://makerworld.com/en/models/2598006-anime-girl-figure#profileId-2866791), [source 2](https://makerworld.com.cn/zh/models/2329103)).
 
-| ![painted character](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted.jpg) | ![original mode result](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_original.jpg) | ![color patch result](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_color_patch.jpg) |
+| ![painted character](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted.jpg) | ![original mode result](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted_original.jpg) | ![color patch result](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted_color_patch.jpg) |
 |---|---|---|
 | A painted character, for illustration | Original painting prints the legs black all the way through | Color Patch paints a shell in black, and the rest in skin / base material |
 
@@ -65,7 +65,7 @@ Take a character model with a thin legging. Paint it black in Original mode and 
 
 **CL** is the one number you tune. It is the number of perimeter loops the painted color occupies, counting inward from the visible surface. CL = 1 is a single loop, the thinnest possible color skin; higher values give thicker color and more opacity. You set CL per painted extruder, per object, on the slider in the multi-material paint panel - two objects on the same plate can carry different CL values, and each painted color on a single object can carry its own.
 
-![CL=4 through CL=1 on a 15mm cylinder](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/4x_to_1x_CL.jpg)
+![CL=4 through CL=1 on a 15mm cylinder](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/4x_to_1x_CL.jpg)
 
 *0.2 mm nozzle with translucent gray PLA as the Color Patch, 0.4 mm skin-color PLA as the base, on a 15 mm diameter cylinder.*
 
@@ -112,7 +112,7 @@ Top and bottom Color Patch faces are also subject to the same settings as any ot
 
 Where a painted region wraps from a side wall over onto a top face, the transition between "CL loops" and "full solid face" happens layer by layer, and the boundary can show a slight staircase. This comes from how the solid-shell region is propagated downward through the layers - the same mechanism stock OrcaSlicer uses for any multi-material top shell. It is not specific to FOrcaSlicer and not a regression.
 
-![side wall and top face Color Patch behavior](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/CL_side_top_demo.gif)
+![side wall and top face Color Patch behavior](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/CL_side_top_demo.gif)
 
 **What it should be:** the boundary between two colors meeting at an edge should follow the *bisector* of that edge - the angle that splits the difference between the two surface normals, the way a mitre joint splits a corner. That would give a clean diagonal seam instead of a stepped one. Implementing this requires the slicer to track which layers have given up area to a painted region, which is planned work - see [Known Limitations](Known-Limitations).
 

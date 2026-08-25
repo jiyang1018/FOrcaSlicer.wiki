@@ -21,17 +21,17 @@
 
 设想一把道具斧头—— **Star Orbit Judgment Axe**，MakerWorld 上 *Ted_k* 的一个模型（[来源1](https://makerworld.com/en/models/2332850)，[来源2](https://makerworld.com.cn/zh/models/2090778)）。
 
-![Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/Star_Orbit_Judgment_Axe.jpg)
+![Star Orbit Judgment Axe](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/Star_Orbit_Judgment_Axe.jpg)
 
 假设你想像这里大致展示的那样给它上色、加质感来丰富它：灰色的主体、沿手柄的黑色握把、蓝色的刃口，以及嵌入斧头和手柄的红色装饰。
 
 比方说你想让握把是软触感的 TPU、主体是硬质 PETG。在原始模式（Orignal）下你做不到这一点。把握把涂成 TPU、手柄涂成 PETG，二者各占一块紧挨着的实心区域——而 TPU 不与 PETG 熔合，这两块区域根本不会待在一起，零件会沿着你涂的边界分层剥离。而且蓝色刃口本身会是一条实心边，这把斧头也会失去它灰色刃的底材。
 
-![用原始模式切片的 Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/axe_sliced_original.jpg)
+![用原始模式切片的 Star Orbit Judgment Axe](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/axe_sliced_original.jpg)
 
 仅外壳着色通过改变这种关系的几何结构来解决它。把同一把斧头这样构建：
 
-![用仅外壳着色切片的 Star Orbit Judgment Axe](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/axe_sliced_color_patch.jpg)
+![用仅外壳着色切片的 Star Orbit Judgment Axe](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/axe_sliced_color_patch.jpg)
 
 | 区域 | 材料 | 模式 |
 |---|---|---|
@@ -53,7 +53,7 @@
 
 *Anime girl figure*，MakerWorld 上 *I know U* 的一个模型（[来源1](https://makerworld.com/en/models/2598006)，[来源2](https://makerworld.com.cn/zh/models/2329103)）。
 
-| ![已涂色的角色](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted.jpg) | ![原始模式结果](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_original.jpg) | ![仅外壳着色结果](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/character_painted_color_patch.jpg) |
+| ![已涂色的角色](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted.jpg) | ![原始模式结果](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted_original.jpg) | ![仅外壳着色结果](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/character_painted_color_patch.jpg) |
 |---|---|---|
 | 已涂色的角色，用作示意 | 原始涂色把整条腿从里到外打印成黑色 | 仅外壳着色把外壳打印成黑色，其余为肤色 / 基础材料 |
 
@@ -65,7 +65,7 @@
 
 **CL** 是你要调的那个数。它是涂色所占据的线圈数，从可见表面向内计数。CL = 1 是单圈，是可能最薄的一层色皮；数值越大，颜色越厚、越不透明。你在多材料涂色面板的滑块上逐涂色挤出口、逐对象设置 CL ——同一盘上的两个对象可以带不同的 CL 值，而单个对象上的每种涂色也可以各带自己的值。
 
-![15mm 圆柱上的 CL=4 到 CL=1](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/4x_to_1x_CL.jpg)
+![15mm 圆柱上的 CL=4 到 CL=1](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/4x_to_1x_CL.jpg)
 
 *0.2 mm 挤出口以半透明灰色 PLA 作为着色区域，0.4 mm 肤色 PLA 作为基材，打印在直径 15 mm 的圆柱上。*
 
@@ -112,7 +112,7 @@
 
 当一处涂色区域从侧墙翻卷到顶面上时，"CL 圈"与"整块实心面"之间的过渡是逐层发生的，边界可能会显出轻微的阶梯。这源于实心外壳区域如何向下逐层传播——与原版 OrcaSlicer 对任何多材料顶部外壳所用的机制相同。它并非 FOrcaSlicer 特有，也不是退步。
 
-![侧墙与顶面的仅外壳着色行为](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/CL_side_top_demo.gif)
+![侧墙与顶面的仅外壳着色行为](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/color_patch/CL_side_top_demo.gif)
 
 **它本应是这样：**两种颜色在一条棱边相接处的边界应沿着那条棱边的*角平分线*——平分两个表面法线之差的那个角，就像斜接缝平分一个转角那样。这会给出干净的斜向缝而非阶梯状的缝。要实现这一点，需要切片器跟踪哪些层把面积让给了涂色区域，这是一项已规划的工作——见 [已知限制](Known-Limitations.zh_CN)。
 

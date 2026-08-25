@@ -56,7 +56,7 @@ The physical swap - powering down, releasing the old hot end, and seating the ne
 
 > **Tip: label your toolheads.** Once a nozzle is installed, its diameter and material are invisible from the outside - even with the cover off. So the moment you make your first swap, start labeling. Mark every toolhead with its nozzle diameter and material, even when all four are the same size, since identical diameters can still be different materials. A clear label on each head lets you confirm your printer's arrangement at a glance - which is exactly what the **Verify nozzle sizes** step at print time asks you to do.
 
-![Label each toolhead with its nozzle diameter and material](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/label_toolhead.jpg)
+![Label each toolhead with its nozzle diameter and material](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/before_you_print/label_toolhead.jpg)
 
 ---
 
@@ -93,6 +93,8 @@ If the installed nozzle diameter does not match the diameter in the sliced file,
 
 The official guide has you press **"Synchronize nozzle information"** in the slicer to pull the nozzle setup from the printer. **Do not use that button in FOrcaSlicer.** Snapmaker's firmware does not support mixing nozzle sizes, so synchronizing will overwrite your per-nozzle setup with a single uniform diameter and undo your mixed-nozzle configuration.
 
-![Do not use Synchronize nozzle information](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/do_not_sync.jpg)
+![Do not use Synchronize nozzle information](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/before_you_print/do_not_sync.jpg)
 
 Instead, set your nozzle diameters and assign features manually in FOrcaSlicer. The steps - selecting the U1 preset, turning on Mixed mode, setting each nozzle's diameter, and assigning features - are on the [First Launch](First-Launch) page under "Setting up mixed nozzles."
+
+> **Not the same thing:** since 8.6, a printer preset with a supply system configured has a **Read from printer** button under **Machine -> Accessory**. That is FOrcaSlicer's own query to the supply system (multiACE) for its mode, units and fitted nozzles. It shows you what it found and never overwrites your nozzle diameters without asking. See [Supply Systems](Supply-Systems).

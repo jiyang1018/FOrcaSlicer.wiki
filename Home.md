@@ -10,7 +10,9 @@
 
 **Flexible OrcaSlicer** - a fork of Snapmaker OrcaSlicer for the Snapmaker U1, built around one idea: the U1 has four independent print heads, so stop making them all do the same job.FOrcaSlicer lets each of the four heads carry a different nozzle diameter and take a different role in the print - a fine nozzle on the visible outer wall, a coarse nozzle on everything behind it, and painted color applied as a surface layer instead of a solid volume of filament.
 
-**Current release: v2.3.2-fos.8.5.6.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+**Current release: v2.3.2-fos.8.6.0.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+
+> **New in 8.6:** any filament can be mapped to any nozzle and is sliced for the nozzle it will actually print through, multi-material supply systems (multiACE) are supported, translucent filaments can be previewed, and a long-standing repaint loop that burned a CPU core is gone. Start with [Filament to Nozzle Map](Filament-to-Nozzle-Map) and [Supply Systems](Supply-Systems).
 
 ---
 
@@ -25,6 +27,7 @@ The U1's four heads are independent hardware. They can carry **different nozzle 
 - **Pick the outer wall nozzle first.** It sets the ceiling on surface quality and it is the one choice visible in the finished part. Everything else is a speed decision.
 - **Do not over-assign.** Four nozzles means four tool changes per layer, each with a purge. Mixed nozzles pay off on parts with real volume behind a demanding surface, not on small ones.
 - **Each nozzle already prints at its own line width and speed.** Assign a feature to a nozzle and it takes that nozzle's width and speed - support and the prime tower included, not just walls and infill. This is what mixed nozzles are for. -> [OW/IW Split](OW-IW-Split)
+- **Filaments are no longer tied to a nozzle by number.** Since 8.6 a filament is a material with a color, a nozzle is a hole of a given diameter, and a map in the sidebar says which nozzle each filament is sliced for. Add a multi-material supply system and the same 0.2 mm nozzle can serve several filaments in one print. -> [Filament to Nozzle Map](Filament-to-Nozzle-Map), [Supply Systems](Supply-Systems)
 - **Layer height is still shared, and bounded by the smallest nozzle in use.** This is the largest constraint in FOrcaSlicer today, and lifting it is the current focus of development. -> [Known Limitations](Known-Limitations)
 
 ---
@@ -46,6 +49,12 @@ Why Outer Wall and Inner Wall are separate features, and how to run mixed nozzle
 ### [Color Patch](Color-Patch)
 What Color Patch mode is, how the CL (color loop) count works, and when to use it instead of painting in Original mode.
 
+### [Filament to Nozzle Map](Filament-to-Nozzle-Map)
+Wiring filaments to nozzles, the slicing guards that come with it, translucent filaments, and HEX color entry.
+
+### [Supply Systems](Supply-Systems)
+Telling FOrcaSlicer about a multi-material supply system (multiACE): modes, reading the machine, and sending to it.
+
 ### [Technical Guardrails](Technical-Guardrails)
 The things FOrcaSlicer deliberately blocks, disables, or auto-corrects, and why.
 
@@ -61,7 +70,7 @@ Link to the Releases page - every version, its notes, and its downloads.
 
 | Term | Meaning |
 |---|---|
-| **Nozzle 1 - Nozzle 4** | The four physical U1 heads, and their slots in the UI |
+| **Nozzle 1 - Nozzle 4** | The four physical U1 heads, and their slots in the UI. FOrcaSlicer itself follows the printer's declared nozzle count, with no upper bound |
 | **T0 - T3** | Tool numbers, used only when quoting G-code. `T0` = Nozzle 1 |
 | **OW** | Outer Wall - the visible outermost perimeter loop(s) |
 | **IW** | Inner Wall - every perimeter loop behind the outer wall |
@@ -69,6 +78,8 @@ Link to the Releases page - every version, its notes, and its downloads.
 | **PTP** | Printer preset - the machine profile: the four nozzle diameters and their layer-height ranges |
 | **PRP** | Process preset - the print-settings profile: layer height, line widths, and speeds (per nozzle in FOrcaSlicer) |
 | **FLP** | Filament preset - the material profile: flow, temperatures, and other filament properties |
+| **Map** | The filament to nozzle map - which nozzle each filament is sliced for. Stored in the project |
+| **Supply system** | A multi-material feeder in front of the printer, such as multiACE, that can load several filaments onto one head |
 
 ---
 

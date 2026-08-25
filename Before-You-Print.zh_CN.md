@@ -56,7 +56,7 @@ U1 上的层高大致为**挤出口直径的 25 - 70%**（0.2 mm 为 25 - 60%）
 
 > **提示：给你的工作头贴标签。**挤出口一旦装上，从外面就看不出它的直径和材料——即便掀开盖子也一样。所以从你第一次更换开始，最好手动贴标签，给每个工作头标注挤出口直径和材料，即使四个都是同一尺寸也要标，因为相同直径仍可能是不同材料。每个头上有清晰的标签，你就能一眼确认打印机的排布——而这正是打印时**校验挤出口尺寸**那一步要你做的事。
 
-![给每个工作头标注挤出口直径和材料](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/label_toolhead.jpg)
+![给每个工作头标注挤出口直径和材料](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/before_you_print/label_toolhead.jpg)
 
 ---
 
@@ -93,6 +93,6 @@ U1 上的层高大致为**挤出口直径的 25 - 70%**（0.2 mm 为 25 - 60%）
 
 官方指南让你在切片器里按下 **"同步挤出口信息"** 以从打印机拉取挤出口配置。**在 FOrcaSlicer 中不要使用那个按钮。** Snapmaker 的固件不支持混用挤出口尺寸，因此同步会用单一的统一直径覆盖你的逐挤出口设置，并撤销你的混直径配置。
 
-![不要使用"同步挤出口信息"](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/do_not_sync.jpg)
+![不要使用"同步挤出口信息"](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/before_you_print/do_not_sync.jpg)
 
 正确做法是，在 FOrcaSlicer 中手动设置你的挤出口直径并分配特征。相关步骤——选择 U1 预设、打开混直径模式、设置每个挤出口的直径、分配特征——在 [首次启动](First-Launch.zh_CN) 页的 "设置混直径"一节中。

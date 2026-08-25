@@ -25,7 +25,7 @@ As of 8.5, each feature is also printed at the line width and speed of the nozzl
 
 Gears are the clearest case for the split. The tooth flank is a precision surface - involute accuracy and finish determine whether a gear meshes smoothly or binds - and everything behind the flank is structure. A single gear is a weak test, though: real work means a set of them, and slicing a full plate is exactly where print time actually means something. The test print below is **three copies of the same seven-gear set**.
 
-**Download: [1M_gear_group.STL](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/1M_gear_group.STL)**
+**Download: [1M_gear_group.STL](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/1M_gear_group.STL)**
 
 All seven gears are **module 1, 20 degree pressure angle, 6 mm face width**. The helical gears use a **20 degree helix angle**. They differ only in tooth count:
 
@@ -51,7 +51,7 @@ Two stock, two FOrcaSlicer:
 
 | Every loop 0.2 mm (stock) | OW 0.2 mm, everything else 0.4 mm | OW 0.2 mm, IW 0.4 mm, everything else 0.6 mm | Every loop 0.4 mm (stock) |
 |---|---|---|---|
-| ![gear group, all 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_0.2_SOS.jpg) | ![gear group, FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_FOS_2-4-4.jpg) | ![gear group, FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_FOS_2-4-6.jpg) | ![gear group, all 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_0.4_SOS.jpg) |
+| ![gear group, all 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_0.2_SOS.jpg) | ![gear group, FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_FOS_2-4-4.jpg) | ![gear group, FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_FOS_2-4-6.jpg) | ![gear group, all 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_0.4_SOS.jpg) |
 | Fine detail, slow print - **8h 39m** | Fine detail, faster print - **5h 15m** | Fine detail, faster print - **5h 5m** | Less detail, fastest print - **4h 29m** |
 
 The two middle columns are the point. **The tooth profile is identical to the all-0.2 print** - the outer wall is still laid down by the 0.2 mm nozzle, so the flanks are unchanged. But the print finishes in roughly five hours instead of eight and a half, because everything behind the flank is being laid down by a nozzle two or three times wider. And the two middle columns are faster *even with a wipe tower enabled* - the tool changes a mixed-nozzle print requires do not eat the saving.
@@ -64,32 +64,32 @@ And there is a second win the clock does not show. Because the carbon-filled mat
 
 The line type view shows what is actually happening - which nozzle lays down which feature, and how the loop count behind the outer wall collapses as the inner nozzle gets wider.
 
-![time and line types, all 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_0.2_SOS.jpg)
+![time and line types, all 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_0.2_SOS.jpg)
 *All 0.2 mm.*
 
-![time and line types, FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_FOS_2-4-4.jpg)
+![time and line types, FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_FOS_2-4-4.jpg)
 *OW 0.2 mm, everything else 0.4 mm.*
 
-![time and line types, FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_FOS_2-4-6.jpg)
+![time and line types, FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_FOS_2-4-6.jpg)
 *OW 0.2 mm, IW 0.4 mm, everything else 0.6 mm.*
 
-![time and line types, all 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_0.4_SOS.jpg)
+![time and line types, all 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_0.4_SOS.jpg)
 *All 0.4 mm.*
 
 ### Filament Usage
 
 The filament window breaks usage down per category and per filament, with subtotals and totals - which is where you can see exactly how much of the expensive, precise material you are actually spending on the surface, and how much of the cheap structural material is doing the rest.
 
-![filament usage, all 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_0.2_SOS.jpg)
+![filament usage, all 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_0.2_SOS.jpg)
 *All 0.2 mm.*
 
-![filament usage, FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_FOS_2-4-4.jpg)
+![filament usage, FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_FOS_2-4-4.jpg)
 *OW 0.2 mm, everything else 0.4 mm.*
 
-![filament usage, FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_FOS_2-4-6.jpg)
+![filament usage, FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_FOS_2-4-6.jpg)
 *OW 0.2 mm, IW 0.4 mm, everything else 0.6 mm.*
 
-![filament usage, all 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_0.4_SOS.jpg)
+![filament usage, all 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_0.4_SOS.jpg)
 *All 0.4 mm.*
 
 ---
@@ -98,7 +98,7 @@ The filament window breaks usage down per category and per filament, with subtot
 
 To configure the split, turn on **Advanced mode** in Process settings, then go to **Multimaterial -> Filament for Features**.
 
-![filament for features with mixed nozzles](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/features_with_mixed_nozzle.jpg)
+![filament for features with mixed nozzles](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/features_with_mixed_nozzle.jpg)
 
 | Setting | Description |
 |---|---|

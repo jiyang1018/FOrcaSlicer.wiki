@@ -25,7 +25,7 @@ FOrcaSlicer 把**墙壁**拆分为两个可独立分配的特征：
 
 齿轮是这种拆分最清楚的例子。齿面是一个精密表面——渐开线精度与表面质量决定了齿轮是平顺啮合还是卡死——而齿面背后的一切都是结构。不过单个齿轮并不是一个很好的对比，一整组齿轮更为实际，也让这一整盘的打印时间变得更有参考意义。下面的测试打印是**同一套七齿轮组复制了三份**。
 
-**下载：[1M_gear_group.STL](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/1M_gear_group.STL)**
+**下载：[1M_gear_group.STL](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/1M_gear_group.STL)**
 
 七个齿轮全部为**模数 1、压力角 20 度、齿宽 6 mm**。斜齿轮采用 **20 度螺旋角**。它们只有齿数不同：
 
@@ -51,7 +51,7 @@ FOrcaSlicer 把**墙壁**拆分为两个可独立分配的特征：
 
 | 每圈 0.2 mm（原版） | 外墙 0.2 mm，其余 0.4 mm | 外墙 0.2 mm，内壁 0.4 mm，其余 0.6 mm | 每圈 0.4 mm（原版） |
 |---|---|---|---|
-| ![齿轮组，全 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_0.2_SOS.jpg) | ![齿轮组，FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_FOS_2-4-4.jpg) | ![齿轮组，FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_FOS_2-4-6.jpg) | ![齿轮组，全 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/zoomed_in_m1_gear_group_0.4_SOS.jpg) |
+| ![齿轮组，全 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_0.2_SOS.jpg) | ![齿轮组，FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_FOS_2-4-4.jpg) | ![齿轮组，FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_FOS_2-4-6.jpg) | ![齿轮组，全 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/zoomed_in_m1_gear_group_0.4_SOS.jpg) |
 | 精细细节，打印慢—— **8h 39m** | 精细细节，打印更快—— **5h 15m** | 精细细节，打印更快—— **5h 5m** | 细节较少，打印最快—— **4h 29m** |
 
 中间两列才是重点。**齿形与全 0.2 打印完全一致**——外墙仍由 0.2 mm 挤出口铺下，所以齿面毫无变化。但打印在大约五小时内完成，而不是八个半小时，因为齿面背后的一切都由一个宽两到三倍的挤出口铺下。而且中间两列*即便在启用换料塔的情况下*也更快——混直径打印所需的换料并没有吃掉节省下来的时间。
@@ -64,32 +64,32 @@ FOrcaSlicer 把**墙壁**拆分为两个可独立分配的特征：
 
 线型视图显示了挤出口实际上的排布——哪个挤出口铺下哪个特征，以及随着内侧挤出口变宽，外墙背后的圈数是如何塌缩的。
 
-![时间与线型，全 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_0.2_SOS.jpg)
+![时间与线型，全 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_0.2_SOS.jpg)
 *全 0.2 mm。*
 
-![时间与线型，FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_FOS_2-4-4.jpg)
+![时间与线型，FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_FOS_2-4-4.jpg)
 *外墙 0.2 mm，其余 0.4 mm。*
 
-![时间与线型，FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_FOS_2-4-6.jpg)
+![时间与线型，FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_FOS_2-4-6.jpg)
 *外墙 0.2 mm，内壁 0.4 mm，其余 0.6 mm。*
 
-![时间与线型，全 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/time_usage_m1_gear_group_0.4_SOS.jpg)
+![时间与线型，全 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/time_usage_m1_gear_group_0.4_SOS.jpg)
 *全 0.4 mm。*
 
 ### 耗材用量
 
 耗材窗口按类别和按耗材拆分用量，带有小计和总计——你可以在这里精确看到，昂贵、精密的材料你实际花了多少在表面上，而廉价的结构材料又承担了其余多少。
 
-![耗材用量，全 0.2mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_0.2_SOS.jpg)
+![耗材用量，全 0.2mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_0.2_SOS.jpg)
 *全 0.2 mm。*
 
-![耗材用量，FOS 2-4-4](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_FOS_2-4-4.jpg)
+![耗材用量，FOS 2-4-4](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_FOS_2-4-4.jpg)
 *外墙 0.2 mm，其余 0.4 mm。*
 
-![耗材用量，FOS 2-4-6](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_FOS_2-4-6.jpg)
+![耗材用量，FOS 2-4-6](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_FOS_2-4-6.jpg)
 *外墙 0.2 mm，内壁 0.4 mm，其余 0.6 mm。*
 
-![耗材用量，全 0.4mm](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/filament_m1_gear_group_0.4_SOS.jpg)
+![耗材用量，全 0.4mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/ow_iw_split/filament_m1_gear_group_0.4_SOS.jpg)
 *全 0.4 mm。*
 
 ---
@@ -98,7 +98,7 @@ FOrcaSlicer 把**墙壁**拆分为两个可独立分配的特征：
 
 如果需要拆分配置，在打印流程设置中打开**高级模式**，然后转到**多材料 -> 各特征的耗材**。
 
-![混直径下的各特征耗材](https://raw.githubusercontent.com/jiyang1018/FOrcaSlicer/fos-8.5/docs/wiki-images/features_with_mixed_nozzle_zh_CN.jpg)
+![混直径下的各特征耗材](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/features_with_mixed_nozzle_zh_CN.jpg)
 
 | 设置 | 说明 |
 |---|---|

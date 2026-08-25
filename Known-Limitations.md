@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.5.6**.
+Current as of **v2.3.2-fos.8.6.0**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -33,7 +33,7 @@ With **Thick internal bridges** enabled, an internal bridge is extruded at a hei
 ---
 
 ### Filament flow limits still largely follow the Outer Wall nozzle
-As of 8.5, **line width and speed are resolved per nozzle** - a large nozzle now gets both its wider line and its own speed, and support and the prime tower are sized per nozzle as well. Filament-side values are further behind. Filament profiles are offered per slot, filtered by that slot's nozzle diameter, but the filament flow limits applied when slicing still largely follow the **Outer Wall nozzle's** profile rather than each nozzle's own. A 0.8 mm nozzle assigned to sparse infill runs at its own line width and speed, but not necessarily at the full volumetric flow a 0.8 mm nozzle is capable of.
+As of 8.5, **line width and speed are resolved per nozzle** - a large nozzle now gets both its wider line and its own speed, and support and the prime tower are sized per nozzle as well. As of 8.6 the [filament to nozzle map](Filament-to-Nozzle-Map) decides which nozzle each filament is sliced for, and the filament presets you are offered are filtered to that nozzle. The filament flow limits applied when slicing, however, still largely follow the **Outer Wall nozzle's** profile rather than each nozzle's own. A 0.8 mm nozzle assigned to sparse infill runs at its own line width and speed, but not necessarily at the full volumetric flow a 0.8 mm nozzle is capable of.
 
 **Impact:** you get the wider line and the faster speed from a large nozzle, but not necessarily its full flow potential.
 
@@ -48,10 +48,10 @@ Support line width and speed are now sized per nozzle (see the 8.4 support fixes
 
 ---
 
-### First-layer line width and speed are global
-Initial (first) layer line width and initial layer speed are a single global value, not resolved per nozzle - the first layer is typically laid down by several tools. Every other feature width and speed is per nozzle as of 8.5.
+### First-layer speed is global
+Initial (first) layer **speed** is a single global value, not resolved per nozzle. The first-layer **line width** became per nozzle in 8.6 (it was global before, which put the same bead width through a 0.2 and a 0.8 mm head on layer 1); every other feature width and speed has been per nozzle since 8.5.
 
-**Status:** low priority. Per-tool first-layer handling would be a new feature.
+**Status:** low priority.
 
 ---
 
@@ -91,14 +91,37 @@ Occasionally, a newly painted object does not reflect a mode change until you to
 
 ---
 
-## Presets and UI
+## Filament Map and Supply Systems
 
-### Nozzle tabs show only one tab after adding a U1 preset
-After you add a U1 printer preset, the per-nozzle notebook shows only one tab. Clicking away to another settings page and back populates the rest.
+### Filament arrangement is not optimized for you
+FOrcaSlicer tells you when a map cannot work - a filament with no nozzle, a diameter the machine does not have, more filaments of one diameter than the supply wiring can load. Choosing which filament belongs on which nozzle for the fewest filament changes is still yours to make.
 
-**Workaround:** click to another page and back. **Status:** cosmetic; the presets are created correctly.
+**Status:** automatic arrangement is planned for a later release.
 
 ---
+
+### The translucency preview is a visual aid
+The **Solid | Translucent** preview switch draws translucent filaments see-through at their own percentage, but it is not a render of how the print will look. Overlapping translucent paths in particular are approximate.
+
+**Workaround:** use it to confirm which regions are on the translucent filament; judge appearance from a test print. **Status:** by design.
+
+---
+
+### Only multiACE is implemented
+**Sidecar** appears in the **Supply system** dropdown but does nothing yet.
+
+**Status:** planned.
+
+---
+
+### Only the U1 has been exercised on hardware
+Printer profiles with 5 and 8 toolheads are verified in software only - preset assignment, per-nozzle behavior, and the resolved widths and speeds in the G-code.
+
+**Status:** by design; FOrcaSlicer targets the U1.
+
+---
+
+## Presets and UI
 
 ### New printer presets inherit a single layer-height range
 When you create a printer preset (PTP), FOrcaSlicer inherits one layer-height range from the base preset by nozzle size, rather than deriving it per nozzle. An inherited range that is wider or narrower than the nozzle can actually print will drive the auto-adjust prompt, or the hard limit, at slice time.
@@ -119,6 +142,15 @@ The **Verify nozzle sizes** check gates the **Print** and **Export G-code file**
 ---
 
 ## Installation
+
+### Duplicate profiles are not removed on upgrade
+FOrcaSlicer copies bundled profiles into your settings folder but never deletes ones that disappear from a later bundle. The 8.6 bundle dropped 20 stray duplicates, so an upgraded install carries them until you delete them by hand.
+
+**Workaround:** delete every file ending in ` copy.json` or `_old.json` from `%APPDATA%\FOrcaSlicer\system\Snapmaker\process\` (or the matching macOS path). See [Download and Install](Download-and-Install).
+
+**Status:** low priority.
+
+---
 
 ### Drag-and-drop STL fails on a fresh machine
 On a computer that has never had OrcaSlicer installed, dragging an STL onto the FOrcaSlicer window may do nothing.
@@ -185,11 +217,16 @@ In rough order of priority:
 |---|---|
 | Per-nozzle line width and speed | **Done in 8.5** |
 | Per-nozzle support and prime-tower sizing | **Done in 8.4** |
-| Per-nozzle process preset (PRP) selection | **Done in 8.5** |
+| Per-nozzle process preset (PRP) selection | **Done in 8.5**; any nozzle count since 8.5.7-beta.1 |
+| Filament to nozzle map, sliced per mapped nozzle | **Done in 8.6** |
+| Multi-material supply systems - multiACE | **Done in 8.6** |
+| Per-nozzle first-layer line width | **Done in 8.6** |
 | Per-nozzle layer height within one object | **In progress** - the current focus |
 | Per-nozzle filament flow limits | Planned - tied to the per-nozzle layer-height work |
 | Per-nozzle layer-height range on new presets | Planned - with the layer-height work |
-| Per-nozzle first-layer line width and speed | Low priority |
+| Per-nozzle first-layer speed | Low priority |
+| Automatic filament arrangement (fewest filament changes) | Planned |
+| Sidecar supply system | Planned |
 | Mixed-nozzle printing from the U1 touchscreen | Blocked on Snapmaker firmware |
 | Gate the Export G-code menu option behind nozzle verify | Planned - minor |
 | Bisector color boundary (removes the staircase) | Planned |
