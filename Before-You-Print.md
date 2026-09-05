@@ -95,6 +95,6 @@ The official guide has you press **"Synchronize nozzle information"** in the sli
 
 ![Do not use Synchronize nozzle information](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/before_you_print/do_not_sync.jpg)
 
-Instead, set your nozzle diameters and assign features manually in FOrcaSlicer. The steps - selecting the U1 preset, turning on Mixed mode, setting each nozzle's diameter, and assigning features - are on the [First Launch](First-Launch) page under "Setting up mixed nozzles."
+Instead, set your nozzle diameters and assign features manually in FOrcaSlicer. The steps - selecting the U1 preset, switching the nozzle panel to Desynced, setting each nozzle's diameter, and assigning features - are on the [First Launch](First-Launch) page under "Setting up mixed nozzles."
 
 > **Not the same thing:** since 8.6, a printer preset with a supply system configured has a **Read from printer** button under **Machine -> Accessory**. That is FOrcaSlicer's own query to the supply system (multiACE) for its mode, units and fitted nozzles. It shows you what it found and never overwrites your nozzle diameters without asking. See [Supply Systems](Supply-Systems).

@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.6.0**.
+Current as of **v2.3.2-fos.8.6.4**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -9,7 +9,7 @@ This is a complete list, including items with no fix scheduled. Where a workarou
 ## Slicing
 
 ### Layer height is shared across all four nozzles
-Layer height and initial layer height are a single global setting. All nozzles print on one layer grid, and the grid is bounded by the **smallest nozzle you actually use** - so you cannot ask a 0.2 mm tip to lay a 0.6 mm layer. A 0.2 mm outer wall nozzle forces the whole print to a fine layer height even though the 0.8 mm nozzle could lay much thicker layers. The limit follows your assignments: use only larger nozzles and the allowed range opens up.
+Layer height and initial layer height are a single global setting. All nozzles print on one layer grid, and the grid is bounded by the **smallest nozzle you actually use** - so you cannot ask a 0.2 mm tip to lay a 0.6 mm layer. A 0.2 mm outer wall nozzle forces the whole print to a fine layer height even though the 0.8 mm nozzle could lay much thicker layers. The limit follows your assignments: use only larger nozzles and the allowed range opens up. In Desynced mode a note above the Nozzle 1 row states the practical consequence: only Nozzle 1's process preset affects layer height (8.6.4).
 
 Note that a per-object filament counts too - an object's filament is its **outer wall**. If the allowed layer height looks too low, check each object's filament in the object list, not just the **Filament for Features** dropdowns - an object whose outer wall is on the 0.2 mm nozzle keeps the ceiling low even if the global assignments all use larger nozzles.
 
@@ -123,15 +123,6 @@ Printer profiles with 5 and 8 toolheads are verified in software only - preset a
 
 ## Presets and UI
 
-### New printer presets inherit a single layer-height range
-When you create a printer preset (PTP), FOrcaSlicer inherits one layer-height range from the base preset by nozzle size, rather than deriving it per nozzle. An inherited range that is wider or narrower than the nozzle can actually print will drive the auto-adjust prompt, or the hard limit, at slice time.
-
-**Workaround:** inspect the min and max layer height before saving a new PTP - see [Before You Print](Before-You-Print) for the inherited defaults by nozzle size.
-
-**Status:** per-nozzle range derivation is tied to the per-nozzle layer-height work.
-
----
-
 ### The Export G-code menu option bypasses the nozzle-size guard
 The **Verify nozzle sizes** check gates the **Print** and **Export G-code file** buttons, but it does not gate the **Export G-code...** menu option, which can export a file without the check.
 
@@ -142,15 +133,6 @@ The **Verify nozzle sizes** check gates the **Print** and **Export G-code file**
 ---
 
 ## Installation
-
-### Duplicate profiles are not removed on upgrade
-FOrcaSlicer copies bundled profiles into your settings folder but never deletes ones that disappear from a later bundle. The 8.6 bundle dropped 20 stray duplicates, so an upgraded install carries them until you delete them by hand.
-
-**Workaround:** delete every file ending in ` copy.json` or `_old.json` from `%APPDATA%\FOrcaSlicer\system\Snapmaker\process\` (or the matching macOS path). See [Download and Install](Download-and-Install).
-
-**Status:** low priority.
-
----
 
 ### Drag-and-drop STL fails on a fresh machine
 On a computer that has never had OrcaSlicer installed, dragging an STL onto the FOrcaSlicer window may do nothing.
@@ -217,13 +199,15 @@ In rough order of priority:
 |---|---|
 | Per-nozzle line width and speed | **Done in 8.5** |
 | Per-nozzle support and prime-tower sizing | **Done in 8.4** |
+| Choose the exact nozzles for support and the tower wall | **Done in 8.6.4** - the Custom entry |
+| Session-long nozzle verification (Verified until restart) | **Done in 8.6.3** |
 | Per-nozzle process preset (PRP) selection | **Done in 8.5**; any nozzle count since 8.5.7-beta.1 |
 | Filament to nozzle map, sliced per mapped nozzle | **Done in 8.6** |
 | Multi-material supply systems - multiACE | **Done in 8.6** |
 | Per-nozzle first-layer line width | **Done in 8.6** |
 | Per-nozzle layer height within one object | **In progress** - the current focus |
 | Per-nozzle filament flow limits | Planned - tied to the per-nozzle layer-height work |
-| Per-nozzle layer-height range on new presets | Planned - with the layer-height work |
+| Per-nozzle layer-height range on new presets | **Done in 8.6.3** - entering a diameter fills that nozzle's min/max |
 | Per-nozzle first-layer speed | Low priority |
 | Automatic filament arrangement (fewest filament changes) | Planned |
 | Sidecar supply system | Planned |

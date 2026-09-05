@@ -6,9 +6,9 @@ Builds are published on the **Releases** page of the repository. Each version pr
 
 | Package | File | Use when |
 |---|---|---|
-| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.0.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
-| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.0.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.0-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
+| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
+| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.4.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.4-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
 
 > **Download link:** https://github.com/jiyang1018/FOrcaSlicer/releases
 
@@ -19,7 +19,7 @@ There is a macOS build (universal, Intel + Apple Silicon) alongside Windows. The
 Each release lists SHA-256 checksums for the Windows packages. On Windows, compare with:
 
 ```
-certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.0.exe SHA256
+certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe SHA256
 ```
 
 ### Staying up to date
@@ -78,7 +78,8 @@ Alternatively, try to open the app, then go to **System Settings -> Privacy & Se
 
 Install over the existing version, or unzip the new portable build in place. Your presets and preferences are kept. A few things carry over in a form worth knowing about:
 
-- **Duplicate profiles are not removed.** FOrcaSlicer copies bundled profiles into your settings folder but never deletes ones that disappear from a later bundle. The 8.6 bundle dropped 20 stray duplicates; if you upgraded rather than installed fresh, delete every file ending in ` copy.json` or `_old.json` from `%APPDATA%\FOrcaSlicer\system\Snapmaker\process\` (Windows) or the matching path under `~/Library/Application Support/FOrcaSlicer/` (macOS). Touch nothing else in that folder.
+- **Stray duplicate profiles clean themselves up since 8.6.1.** Earlier releases carried 27 profile files that had been deleted from the project, and the 8.6.0 notes asked you to remove them by hand. That instruction is retired: on first launch of 8.6.1 or later the bundled profile folder is refreshed and the stray files are removed automatically. Your own saved presets live in a separate folder and are not touched.
+- **One preset to double-check after 8.6.1.** The bundled `0.18 Standard @Snapmaker U1 (0.6 nozzle)` preset printed at 0.25 mm because of an inherited upstream defect; it now really prints at 0.18 mm. If you saved your *own* preset derived from it that carries its own layer height value, that value stays as you set it - open it once and check.
 - **Projects saved before 8.6** carry a printer with one nozzle per filament. Re-save them once from 8.6; the filament to nozzle map inside them is read correctly either way.
 - **Projects saved before 8.5.7-beta.2** load four settings at their defaults until saved once from this version: Color patch enabled, Color patch loops, Outer wall seam position, Inner wall max layer height. Those were being discarded on every preset load until beta.2 fixed it.
 - **Coming from 8.5.7-beta.2 with a supply system configured:** re-enter the printer LAN IP once, and re-select the supply system - see [Supply Systems](Supply-Systems).

@@ -10,7 +10,7 @@ FOrcaSlicer deliberately blocks, disables, or auto-corrects a handful of things.
 
 **Why:** The Snapmaker wizard requires a Snapmaker account login and, once logged in, downloads the current Snapmaker preset set from Snapmaker's server. Those presets are built for a newer Snapmaker Orca release than the codebase FOrcaSlicer forked from. They have not been tested against the current FOrcaSlicer release, and may cause compatibility issues.
 
-FOrcaSlicer ships with the **Snapmaker U1 profile bundle** built in - 02.02.55.02 as of 8.6, refreshed on first launch of a new version. There is nothing the wizard needs to fetch.
+FOrcaSlicer ships with the **Snapmaker U1 profile bundle** built in - 02.02.55.03 as of 8.6.1, refreshed on first launch of a new version. Since 8.6.1 that refresh also removes files that were dropped from the bundle, so stray duplicates no longer accumulate. There is nothing the wizard needs to fetch.
 
 ---
 
@@ -76,7 +76,7 @@ The guard compares the selected painting extruder against the extruder assigned 
 | Supply system, wiring not declared | The diameter a filament was sliced for must exist on some nozzle. |
 | Supply system, wiring declared | Additionally, no more filaments may demand a diameter than the wiring can physically load at once. |
 
-<!-- TODO screenshot: map-vs-hardware slice error (plain U1) -->
+![Slicing refused: filaments 2 and 4 swap nozzles of different diameters in the map (no supply system); the message lists, for each filament, the nozzle it is mapped to and the nozzle that prints it](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/filament_to_nozzle_map/map_vs_hardware_guard.png)
 
 ![Slicing refused: four filaments demand a 0.2 mm nozzle but the supply layout can only load two](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/supply_systems/capacity_guard_2.png)
 
@@ -84,38 +84,48 @@ The guard compares the selected painting extruder against the extruder assigned 
 
 ---
 
-## Mixed Mode: The Sync Confirmation Dialogs
+## Synced / Desynced: The Nozzle Panel Toggle
 
-The nozzle panel has a **Mixed mode** toggle, and it changes what happens when you edit a nozzle diameter.
+The nozzle panel has a **Synced / Desynced** toggle (named **Mixed mode** before 8.6.3), and it changes what happens when you edit a nozzle diameter.
 
-| Mixed mode | Change a nozzle diameter | Result |
+| Toggle | Change a nozzle diameter | Result |
 |---|---|---|
-| **Off** (synced) | Confirmation dialog appears | All four nozzles sync to the chosen diameter, and the printer preset switches to the matching stock U1 preset |
-| **On** (mixed) | No dialog | Only that nozzle changes. The others are untouched |
+| **Synced** | Confirmation dialog appears | All four nozzles sync to the chosen diameter, and the printer preset switches to the matching stock U1 preset |
+| **Desynced** | No dialog | Only that nozzle changes. The others are untouched |
 
-Turning Mixed mode **off** while the four nozzles have differing diameters also raises a confirmation - because it will collapse all four to Nozzle 1's diameter. That is a destructive change to your setup and it asks first.
+Desynced is no longer inferred purely from the diameters: since 8.6.3 it can be on with four *identical* nozzles, so same-size nozzles can carry different process presets, and the choice is stored in the printer profile - it survives a restart and a printer switch.
 
-FOrcaSlicer also auto-detects mixed mode: load a printer preset whose nozzles already differ, and Mixed mode switches itself on.
+Switching to **Synced** while the nozzles have differing diameters raises a confirmation, because the plate will be re-sliced for a single diameter. Since 8.6.3 this can never rewrite a custom profile: choosing *Save* at the prompt switches you to the matching stock profile - named before you confirm - and leaves your own profile exactly as it was. (Before 8.6.3 this path could overwrite a custom mixed profile with the synced diameters.)
+
+FOrcaSlicer also switches to Desynced on load if the printer preset already has differing diameters.
+
+![The full Desynced-to-Synced flow - 1: the Synced / Desynced toggle; 2: the confirmation dialog naming the diameter to sync to and the stock profile it will switch to; 3: the usual unsaved-changes prompt afterwards, with the custom profile kept intact](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/desynced_to_synced_flow.jpg)
 
 ---
 
-## Support and the Wipe Tower Need an Explicit Filament Under Mixed Nozzles
+## Support and the Wipe Tower Need an Explicit Choice Under Mixed Nozzles
 
-**What you see:** When your nozzle diameters differ, the **Support/raft base**, **Support/raft interface**, and **Wipe tower** dropdowns show **"Empty"** instead of "Default", and the slicer refuses to slice until you choose a filament - naming which dropdown is blank.
+**What you see:** When your nozzle diameters differ, the **Support/raft base**, **Support/raft interface**, and **Wipe tower wall** dropdowns (the last named **Wipe tower** before 8.6.4 - it only ever controlled the tower's wall) offer **Custom** at the top of the filament list instead of "Default". Choose a specific filament, or choose Custom and tick the nozzles the job may use. Slicing under Custom with no nozzles ticked is refused, and the message names the setting:
 
-![Empty wipe tower filament error](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/empty_wipe_tower_filament_error.jpg)
+> Mixed nozzle sizes are in use, so support cannot be printed by whichever filament happens to be loaded. Select a filament for Support/raft base, or select the nozzles it may use.
 
-![Empty support base and interface filament error](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/empty_support_base_interface_error.jpg)
+with matching messages for Support/raft interface and Wipe tower wall. (Up to 8.6.3 there was no Custom entry: the dropdowns showed "Empty", and picking a filament was the only way past the guard.)
 
-**Why:** "Default" means *whichever filament is already loaded prints this*. Under mixed nozzles that is not a safe choice. Support paths are generated once, at slicing time, with a single flow; the tool is not chosen until G-code export, where it can be reassigned onto already-generated extrusions that nothing re-renders. A path built for a 0.2 mm nozzle could be handed to a 0.8 mm nozzle. Silently landing on Nozzle 1 is exactly the bug this guard prevents, so the field is deliberately **not** auto-filled.
+**Why:** "Default" means *whichever filament is already loaded prints this*. Under mixed nozzles that is not a safe choice. Support paths are generated once, at slicing time, with a single flow; the tool is not chosen until G-code export, where it can be reassigned onto already-generated extrusions that nothing re-renders. A path built for a 0.2 mm nozzle could be handed to a 0.8 mm nozzle. Silently landing on Nozzle 1 is exactly the bug this guard prevents, so the slicer deliberately does **not** make the choice for you.
 
-On a uniform-nozzle machine "Default" behaves exactly as before, and none of this appears. Projects saved before 8.4 may open with these fields blank; the slicer will tell you which one it needs.
+On a uniform-nozzle machine "Default" behaves exactly as before, and none of this appears. An older project may open with no choice made; the refusal message names the setting it needs.
+
+**Choosing the exact nozzles (8.6.4):** choosing **Custom** enables the nozzle list below the dropdown - **Base nozzles**, **Interface nozzles**, **Wipe tower wall nozzles** - one row per physical nozzle with its diameter; the field reads back your choice, e.g. `3, 4 (0.4)`. The selection is over **nozzles, not filaments**, and works whether the panel is Synced or Desynced - it exists for the case of four same-size nozzles where one carries a filament you would rather not spend on support. All nozzles in one selection must share a diameter (support is generated with a single flow, and the tower wall prints at one width), so ticking a nozzle greys out every other diameter, and slicing refuses a selection that breaks the rule, naming the nozzles. Your choice outranks tool-change efficiency: a picked nozzle is used for that job on every layer, first layer included, and a tower-wall nozzle not otherwise used on the plate still prints the tower.
+
+![Custom nozzle selection for support: base and interface each pick nozzles, and ticking a 0.6 nozzle greys out the other diameters](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/custom_selection_support.jpg)
+
+![Custom nozzle selection for the wipe tower wall: nozzles 3 and 4 (0.4) ticked, the 0.6 nozzle greyed out, the field reading back 3, 4 (0.4)](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/custom_selection_wiper_tower.jpg)
 
 ---
 
 ## Nozzle Arrangement Must Be Verified Before Printing
 
-**What you see:** After slicing a mixed-nozzle plate, the **Print** and **Export G-code file** buttons - and **Send to multiACE** when a supply system is configured - stay disabled until you click **Verify nozzle sizes** and confirm that the arrangement shown on screen matches the nozzles physically installed on your printer.
+**What you see:** After slicing a mixed-nozzle plate, the **Print** and **Export G-code file** buttons - and **Send to multiACE** when a supply system is configured - stay disabled until you click **Verify nozzle sizes** and confirm that the arrangement shown on screen matches the nozzles physically installed on your printer. Since 8.6.3 a **Verified until restart** checkbox below the Verify button keeps the confirmation for the rest of the session; switching to a different printer profile clears it, because a verification vouches for *that* profile only.
 
 **Why:** The sliced file bakes in which nozzle prints each feature, by diameter. Since 8.6 it also carries the machine's physical nozzle diameters in the header (`fos_physical_nozzle_diameter`), so a supply system can make the same comparison on its side. If the physical arrangement differs from the slice - say the file expects 0.2 / 0.4 / 0.6 / 0.8 but the machine is set 0.4 / 0.4 / 0.4 / 0.2 - the wrong nozzle prints the wrong feature. The guard forces a deliberate check that the slice matches the hardware before it can leave the slicer. If they do not match, the slicer shows an error and names the mismatch; switch to the correct arrangement to clear it.
 

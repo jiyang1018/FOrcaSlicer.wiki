@@ -6,9 +6,9 @@
 
 | 包 | 文件 | 适用场景 |
 |---|---|---|
-| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.0.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
-| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.0.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.0-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
+| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
+| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.4.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.4-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
 
 > **下载链接：** https://github.com/jiyang1018/FOrcaSlicer/releases
 

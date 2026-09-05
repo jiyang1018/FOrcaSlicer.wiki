@@ -60,7 +60,7 @@ and select Snapmaker U1.
 
 **Please follow the steps below carefully:**
 
-1. In the sidebar **Nozzle** panel, switch **Mixed mode** on and confirm you want to continue with Mixed mode. Set each of Nozzle 1 - Nozzle 4 to its physical diameter (0.2 / 0.4 / 0.6 / 0.8 mm in this example). The panel shows one row per nozzle the printer preset declares - four on a U1.
+1. In the sidebar **Nozzle** panel, switch the **Synced / Desynced** toggle (named **Mixed mode** before 8.6.3) to **Desynced** and confirm. Set each of Nozzle 1 - Nozzle 4 to its physical diameter (0.2 / 0.4 / 0.6 / 0.8 mm in this example). The panel shows one row per nozzle the printer preset declares - four on a U1.
 2. Open **Printer setting** window.
 3. Click **Save current Machine** next to printer preset (PTP) dropdown.
 4. Input a PTP name reflecting your nozzle arrangement (recommended), and click **OK**.
@@ -68,22 +68,24 @@ and select Snapmaker U1.
 ![Setting up the process preset and nozzle diameters](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/setup_PTP.jpg)
 
 5. Assign roles in **Print Settings -> Multimaterial -> Filament for Features**: Outer walls, Inner walls, Infill, Solid infill.
-6. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower** in the same panel. Under mixed nozzles these no longer fall back to Nozzle 1 silently - the slicer shows them as **Empty** and refuses to slice until you choose, naming the one that is blank. (Projects saved before 8.4 may open with these fields blank for the same reason.)
+6. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower wall** (named **Wipe tower** before 8.6.4) in the same panel. Since 8.6.4 each of the three also offers **Custom** at the top of its filament list, which lets you tick the exact nozzles allowed for that job - see [Technical Guardrails](Technical-Guardrails). Under mixed nozzles these no longer fall back to Nozzle 1 silently - the slicer shows them as **Empty** and refuses to slice until you choose, naming the one that is blank. (Projects saved before 8.4 may open with these fields blank for the same reason.)
 7. Check the **filament to nozzle map** - the **Map filaments to nozzles** icon in the **Filament Pool** header. On a fresh project it is the obvious one, Filament 1 on Nozzle 1 and so on, and you can leave it alone. It matters as soon as you add more filaments than nozzles or connect a supply system. -> [Filament to Nozzle Map](Filament-to-Nozzle-Map)
 
-With **Mixed mode on**, each nozzle is independent - set four different diameters and assign each feature to whichever nozzle suits it.
+With **Desynced** on, each nozzle is independent - set four different diameters and assign each feature to whichever nozzle suits it. Since 8.6.3, Desynced also works with four *identical* diameters, so same-size nozzles can carry different process presets, and the choice is stored in the printer profile - it survives a restart and a printer switch.
+
+<!-- TODO screenshot: the Synced / Desynced toggle on the nozzle panel -->
 
 ![Feature assignment with mixed mode on](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/features_with_mixed_nozzle.jpg)
 
-With **Mixed mode off**, changing any nozzle syncs all four to the same diameter and switches to the matching stock preset. This is the standard single-diameter workflow.
+With **Synced** on, changing any nozzle syncs all four to the same diameter and switches to the matching stock preset. This is the standard single-diameter workflow. Flipping a custom mixed profile back to Synced never rewrites your profile: the slicer switches to the matching stock profile and names it before you confirm (8.6.3 - earlier versions could overwrite the custom profile with the synced diameters).
 
-FOrcaSlicer also auto-detects mixed mode on load, if the printer preset already has differing diameters.
+FOrcaSlicer also switches to Desynced on load if the printer preset already has differing diameters.
 
 > **Naming note:** this wiki uses **Sparse infill** for the interior lattice, matching the slicing terminology. In the FOrcaSlicer UI, that feature is labeled simply **Infill**.
 
 ### Per-nozzle process preset, line width and speed
 
-Each nozzle carries its own process preset (PRP) and prints at its own line width and speed. Set them in the per-nozzle tabs (Nozzle 1 - Nozzle 4 on a U1) on the **Quality** page (line width, first layer line width, plus a per-nozzle **Prime tower line width**) and the **Speed** page. Whichever nozzle a feature is assigned to takes its width and speed from that nozzle's tab. Values typed into the Nozzle 2 - Nozzle 4 tabs take effect immediately; there is no need to reload a preset first.
+Each nozzle carries its own process preset (PRP) and prints at its own line width and speed. Set them in the per-nozzle tabs (Nozzle 1 - Nozzle 4 on a U1) on the **Quality** page (line width, first layer line width, plus a per-nozzle **Prime tower line width**) and the **Speed** page. Whichever nozzle a feature is assigned to takes its width and speed from that nozzle's tab. Values typed into the Nozzle 2 - Nozzle 4 tabs take effect immediately; there is no need to reload a preset first. Changing a nozzle's diameter re-picks a matching process preset for that nozzle at once (8.6.4), and entering a diameter in Printer Settings fills in that nozzle's minimum and maximum layer height for you (8.6.3).
 
 Since 8.6 the **first layer line width** is per nozzle too - it used to be one global value applied to every head. And the per-nozzle rows and tabs follow the printer's declared nozzle count with no upper bound: a preset with five or eight toolheads gets five or eight rows, each with its own preset dropdown filtered to that slot's diameter. (Verified in software on 5- and 8-toolhead profiles; only the U1 has been exercised on hardware.)
 
@@ -95,7 +97,7 @@ Per-nozzle speed settings may turn out to be redundant, since **Other layer spee
 
 > **Note:** If all four nozzles are the same size, none of this changes anything - output is identical to a single-diameter slice.
 
-Layer height and initial layer height are the exception - they are a single global setting shown below the nozzle tabs, bounded by the smallest nozzle you actually use. New objects follow the current **Print Settings -> Multimaterial -> Filament for Features** assignment (Outer walls, Inner walls, Infill, Solid infill). To put a whole object on a single filament instead, there are two ways.
+Layer height and initial layer height are the exception - they are a single global setting shown below the nozzle tabs, bounded by the smallest nozzle you actually use. In Desynced mode a note above the Nozzle 1 row reminds you that only Nozzle 1's process preset affects layer height (8.6.4). New objects follow the current **Print Settings -> Multimaterial -> Filament for Features** assignment (Outer walls, Inner walls, Infill, Solid infill). To put a whole object on a single filament instead, there are two ways.
 
 Click **View all object's settings** (next to the **Advanced** toggle); in the **Object/part setting** window, open the **Filament** dropdown and choose one:
 
@@ -115,7 +117,7 @@ FOrcaSlicer now lets each nozzle pick its own process preset (PRP). The line wid
 
 ## 6. Slice and Print
 
-When you are ready, click **Slice plate** or **Slice all**. Before the print is released, you are prompted with a **Verify nozzle sizes** button - a technical guardrail. Make sure the listed nozzle sizes match **exactly** how the nozzles are arranged on your printer (see [Before You Print](Before-You-Print) for nozzle replacement). **Only click Verify nozzle sizes if the listed arrangement matches your printer exactly.**
+When you are ready, click **Slice plate** or **Slice all**. Before the print is released, you are prompted with a **Verify nozzle sizes** button - a technical guardrail. Make sure the listed nozzle sizes match **exactly** how the nozzles are arranged on your printer (see [Before You Print](Before-You-Print) for nozzle replacement). **Only click Verify nozzle sizes if the listed arrangement matches your printer exactly.** Since 8.6.3 a **Verified until restart** checkbox below the Verify button keeps the confirmation for the rest of the session; switching to a different printer profile clears it, because a verification only vouches for *that* profile.
 
 ![Slice and verify nozzle sizes](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/slice_and_verify.jpg)
 

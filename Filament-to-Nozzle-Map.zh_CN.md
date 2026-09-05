@@ -84,11 +84,11 @@
 
 供料系统的情形见 [供料系统](Supply-Systems.zh_CN)。
 
-<!-- TODO screenshot: map-vs-hardware slice error (guard 2, plain U1 case) -->
+![切片被拒绝：2 号与 4 号耗材在映射中互换了不同直径的挤出口（无供料系统），提示逐一列出每种耗材映射到的与实际打印它的挤出口](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/filament_to_nozzle_map/map_vs_hardware_guard_zh_CN.png)
 
 ### 支撑和换料塔仍需明确指定耗材
 
-与 8.4 相同：在混直径机器上，**支撑/垫筏底层**、**支撑/垫筏接触面** 和 **换料塔** 必须明确选择，而不是默认使用碰巧已装载的那一种。见 [技术护栏](Technical-Guardrails.zh_CN)。
+在混直径机器上，**支撑/筏层主体**、**支撑/筏层界面** 和 **擦塔外墙**（8.6.4 之前名为"擦拭塔"）必须明确选择，而不是默认使用碰巧已装载的那一种。自 8.6.4 起，三者还各提供一个 **自定义** 选项，可精确指定承担该任务的挤出口。见 [技术护栏](Technical-Guardrails.zh_CN)。
 
 ---
 
@@ -116,7 +116,7 @@
 
 > **限制：** 这不是打印成品外观的渲染。尤其是重叠的半透明路径，只是近似效果。用它来确认正确的区域落在半透明耗材上，而不是用来判断成品外观。[仅外壳着色](Color-Patch.zh_CN) 页面有半透明耗材在实际打印中效果的真实示例。
 
-更新后的 Snapmaker 配置包（02.02.55.02）带有 **PETG Translucent** 和 **PLA Translucent** 等预设——见 [版本说明](Release-Notes.zh_CN)。
+更新后的 Snapmaker 配置包（8.6.1 起为 02.02.55.03）带有 **PETG Translucent** 和 **PLA Translucent** 等预设——见 [版本说明](Release-Notes.zh_CN)。
 
 ---
 

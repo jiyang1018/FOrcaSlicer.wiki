@@ -84,11 +84,11 @@ On a plain U1 the message reads:
 
 The supply-system cases are described on [Supply Systems](Supply-Systems).
 
-<!-- TODO screenshot: map-vs-hardware slice error (guard 2, plain U1 case) -->
+![Slicing refused: filaments 2 and 4 swap nozzles of different diameters in the map (no supply system); the message lists, for each filament, the nozzle it is mapped to and the nozzle that prints it](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/filament_to_nozzle_map/map_vs_hardware_guard.png)
 
 ### Support and the prime tower still need an explicit filament
 
-Unchanged from 8.4: on a mixed-nozzle machine **Support/raft base**, **Support/raft interface** and **Wipe tower** must be chosen explicitly rather than defaulting to whatever is loaded. See [Technical Guardrails](Technical-Guardrails).
+On a mixed-nozzle machine **Support/raft base**, **Support/raft interface** and **Wipe tower wall** (named **Wipe tower** before 8.6.4) must be chosen explicitly rather than defaulting to whatever is loaded. Since 8.6.4 each also offers a **Custom** entry that picks the exact nozzles for the job. See [Technical Guardrails](Technical-Guardrails).
 
 ---
 
@@ -116,7 +116,7 @@ The mark is used in two places, and in both it is a **visual aid only** - it has
 
 > **Limitation:** this is not a render of how the print will look. Overlapping translucent paths in particular are approximate. Use it to check that the right regions are on the translucent filament, not to judge the finished appearance. The [Color Patch](Color-Patch) page has real examples of what translucent filament does on a print.
 
-The updated Snapmaker profile bundle (02.02.55.02) ships **PETG Translucent** and **PLA Translucent** presets, among others - see [Release Notes](Release-Notes).
+The updated Snapmaker profile bundle (02.02.55.03 as of 8.6.1) ships **PETG Translucent** and **PLA Translucent** presets, among others - see [Release Notes](Release-Notes).
 
 ---
 
