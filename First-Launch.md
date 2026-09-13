@@ -24,7 +24,7 @@ The check uses GitHub and falls back to a self-hosted server on networks where G
 
 FOrcaSlicer does not run the Snapmaker startup wizard. The wizard requires a Snapmaker account login, and the presets it downloads are from a newer Snapmaker release that this codebase cannot read.
 
-FOrcaSlicer ships with the **Snapmaker U1 profile bundle built in** (02.02.55.02 as of 8.6, brought up from the 2.3.1-era set and refreshed on first launch). There is nothing the wizard could fetch that you need.
+FOrcaSlicer ships with the **Snapmaker U1 profile bundle built in** (02.02.55.03 as of 8.6.1, brought up from the 2.3.1-era set and refreshed on first launch). There is nothing the wizard could fetch that you need.
 
 Automatic system preset sync is also disabled by default, for the same reason. Leave it off. See [Technical Guardrails](Technical-Guardrails) for the full explanation.
 
@@ -68,12 +68,12 @@ and select Snapmaker U1.
 ![Setting up the process preset and nozzle diameters](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/setup_PTP.jpg)
 
 5. Assign roles in **Print Settings -> Multimaterial -> Filament for Features**: Outer walls, Inner walls, Infill, Solid infill.
-6. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower wall** (named **Wipe tower** before 8.6.4) in the same panel. Since 8.6.4 each of the three also offers **Custom** at the top of its filament list, which lets you tick the exact nozzles allowed for that job - see [Technical Guardrails](Technical-Guardrails). Under mixed nozzles these no longer fall back to Nozzle 1 silently - the slicer shows them as **Empty** and refuses to slice until you choose, naming the one that is blank. (Projects saved before 8.4 may open with these fields blank for the same reason.)
+6. If you use support or a prime tower, pick a filament for **Support/raft base**, **Support/raft interface**, and **Wipe tower wall** (named **Wipe tower** before 8.6.4) in the same panel. Since 8.6.4 each of the three also offers **Custom** at the top of its filament list, which lets you tick the exact nozzles allowed for that job - see [Technical Guardrails](Technical-Guardrails). Under mixed nozzles these no longer fall back to Nozzle 1 silently - slicing is refused until you pick a filament or nozzles, and the message names the setting that needs one. (Projects saved before 8.4 may open with no choice made for the same reason.)
 7. Check the **filament to nozzle map** - the **Map filaments to nozzles** icon in the **Filament Pool** header. On a fresh project it is the obvious one, Filament 1 on Nozzle 1 and so on, and you can leave it alone. It matters as soon as you add more filaments than nozzles or connect a supply system. -> [Filament to Nozzle Map](Filament-to-Nozzle-Map)
 
 With **Desynced** on, each nozzle is independent - set four different diameters and assign each feature to whichever nozzle suits it. Since 8.6.3, Desynced also works with four *identical* diameters, so same-size nozzles can carry different process presets, and the choice is stored in the printer profile - it survives a restart and a printer switch.
 
-<!-- TODO screenshot: the Synced / Desynced toggle on the nozzle panel -->
+![The full Desynced-to-Synced flow - 1: the Synced / Desynced toggle; 2: the confirmation dialog naming the diameter to sync to and the stock profile it will switch to; 3: the usual unsaved-changes prompt afterwards, with the custom profile kept intact](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/desynced_to_synced_flow.jpg)
 
 ![Feature assignment with mixed mode on](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/first_launch/features_with_mixed_nozzle.jpg)
 

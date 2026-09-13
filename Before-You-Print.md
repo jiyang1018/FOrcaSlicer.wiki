@@ -30,7 +30,7 @@ Layer height on the U1 runs roughly **25 - 70% of the nozzle diameter** (25 - 60
 
 ### Check the layer-height range when you create a printer preset (PTP)
 
-When you create a new PTP, FOrcaSlicer currently inherits a single layer-height range from the base PTP you start from, by nozzle size. The inherited defaults are:
+When you create a new PTP, each nozzle's layer-height range starts from the base PTP; since 8.6.3, entering a nozzle's diameter in Printer Settings fills in that nozzle's own minimum and maximum for you. The stock defaults by diameter are:
 
 | Base PTP | Layer height min (mm) | Layer height max (mm) |
 |---|---|---|
