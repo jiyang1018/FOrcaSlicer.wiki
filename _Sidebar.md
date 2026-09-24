@@ -14,6 +14,7 @@
 - [Color Patch](Color-Patch)
 - [Filament to Nozzle Map](Filament-to-Nozzle-Map)
 - [Supply Systems](Supply-Systems)
+- [Layout Tools](Layout-Tools)
 
 **Reference**
 
@@ -39,6 +40,7 @@
 - [仅外壳着色](Color-Patch.zh_CN)
 - [耗材到挤出口映射](Filament-to-Nozzle-Map.zh_CN)
 - [供料系统](Supply-Systems.zh_CN)
+- [布局工具](Layout-Tools.zh_CN)
 
 **参考**
 

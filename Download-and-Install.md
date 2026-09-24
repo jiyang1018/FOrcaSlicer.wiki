@@ -2,37 +2,40 @@
 
 ## Download
 
-Builds are published on the **Releases** page of the repository. Each version provides Windows and macOS packages:
+Builds are published on the **Releases** page of the repository. Each version provides Windows, macOS and Linux packages:
 
 | Package | File | Use when |
 |---|---|---|
-| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
-| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.4.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.4-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
+| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
+| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.6.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
+| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage` | 64-bit Linux with glibc 2.35 or newer - a single self-contained file. New in 8.6.6. |
 
 > **Download link:** https://github.com/jiyang1018/FOrcaSlicer/releases
 
-There is a macOS build (universal, Intel + Apple Silicon) alongside Windows. There is no Linux build yet - build from source.
+There is a macOS build (universal, Intel + Apple Silicon) alongside Windows, and since 8.6.6 a Linux build as a single AppImage.
 
 ### Verifying the download
 
-Each release lists SHA-256 checksums for the Windows packages. On Windows, compare with:
+Each release lists SHA-256 checksums for every package. Compare with:
 
 ```
-certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe SHA256
+certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe SHA256   # Windows
+shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg                   # macOS
+sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage                           # Linux
 ```
 
 ### Staying up to date
 
-Since 8.6, FOrcaSlicer checks for new releases at startup and on demand (**Help -> Check for Update**) - see [First Launch](First-Launch). It never downloads or installs anything itself; the dialog opens the release page in your browser.
+Since 8.6, FOrcaSlicer checks for new releases at startup and on demand (**Help -> Check for Update**) - see [First Launch](First-Launch). It never downloads or installs anything itself; the dialog opens the release page in your browser. The Linux build does not show update notices yet - check the Releases page for new versions.
 
 ---
 
 ## Requirements
 
 - **Printer:** Snapmaker U1. FOrcaSlicer is not tested on any other machine.
-- **OS:** Windows 10 or 11 (64-bit), or macOS 12 (Monterey) or later.
-- FOrcaSlicer keeps its own settings directory and does not conflict with Snapmaker Orca - `%APPDATA%\FOrcaSlicer\` on Windows, `~/Library/Application Support/FOrcaSlicer/` on macOS.
+- **OS:** Windows 10 or 11 (64-bit), macOS 12 (Monterey) or later, or 64-bit Linux with glibc 2.35 or newer (Ubuntu 22.04 and current releases of the other major distributions) and FUSE 2.
+- FOrcaSlicer keeps its own settings directory and does not conflict with Snapmaker Orca - `%APPDATA%\FOrcaSlicer\` on Windows, `~/Library/Application Support/FOrcaSlicer/` on macOS, `~/.config/FOrcaSlicer/` on Linux.
 
 ---
 
@@ -74,6 +77,21 @@ Alternatively, try to open the app, then go to **System Settings -> Privacy & Se
 
 ---
 
+## Installing (Linux)
+
+The Linux build is a single AppImage - nothing to install. Make it executable and run it:
+
+```
+chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+./FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+```
+
+- **FUSE 2** is needed to run any AppImage. On Debian and Ubuntu it is the `libfuse2` package.
+- **First launch on a minimal system:** if FOrcaSlicer fails to start because it cannot create its settings folder, `~/.config` does not exist yet. Create it once with `mkdir -p ~/.config`.
+- The AppImage is built on Ubuntu 22.04, so it needs glibc 2.35 or newer.
+
+---
+
 ## Upgrading From an Earlier FOrcaSlicer
 
 Install over the existing version, or unzip the new portable build in place. Your presets and preferences are kept. A few things carry over in a form worth knowing about:
@@ -98,4 +116,6 @@ With FOrcaSlicer installed, continue to [First Launch](First-Launch) for the one
 
 **macOS:** drag **FOrcaSlicer** from Applications to the Trash.
 
-Your settings directory is left in place either way - `%APPDATA%\FOrcaSlicer\` on Windows, `~/Library/Application Support/FOrcaSlicer/` on macOS. Delete that folder to remove all presets and preferences.
+**Linux:** delete the AppImage file.
+
+Your settings directory is left in place either way - `%APPDATA%\FOrcaSlicer\` on Windows, `~/Library/Application Support/FOrcaSlicer/` on macOS, `~/.config/FOrcaSlicer/` on Linux. Delete that folder to remove all presets and preferences.

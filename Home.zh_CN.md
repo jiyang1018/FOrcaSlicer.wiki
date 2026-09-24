@@ -10,7 +10,9 @@
 
 **Flexible OrcaSlicer** —— Snapmaker OrcaSlicer 面向 Snapmaker U1 的一个分支，核心理念只有一个： U1 有四个独立的工作头，别再让它们做同样的事。FOrcaSlicer 让四个工作头各自搭载不同的挤出口直径、在打印中承担不同的角色——用细口打印可见的外墙，用粗口打印其它，把涂色作为表层而非整块耗材实体来施加。
 
-**当前版本：v2.3.2-fos.8.6.4。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
+**当前版本：v2.3.2-fos.8.6.6。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
+
+> **8.6.6 新增：**FOrcaSlicer 现已支持 Linux；三个右键布局工具可一次排列多个对象——对齐到首个、首尾之间均匀分布，以及按真实轮廓排放、计入支撑和加固边沿的排样。参见 [布局工具](Layout-Tools.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
 
 > **8.6 新增：**任何耗材都可以映射到任何挤出口，并按它实际通过的挤出口切片；支持多材料供料系统（multiACE）；半透明耗材可以预览；烧掉整颗 CPU 核心的长期重绘循环已修复。从 [耗材到挤出口映射](Filament-to-Nozzle-Map.zh_CN) 和 [供料系统](Supply-Systems.zh_CN) 开始。
 
@@ -53,6 +55,9 @@ U1 的四个头是独立的硬件，可以搭载**不同的挤出口直径**。�
 
 ### [供料系统](Supply-Systems.zh_CN)
 告诉 FOrcaSlicer 有一套多材料供料系统（multiACE）：模式、读取机器、以及发送给它。
+
+### [布局工具](Layout-Tools.zh_CN)
+对齐到首个、首尾之间均匀分布与排样——一次在盘面上排列多个对象。
 
 ### [技术护栏](Technical-Guardrails.zh_CN)
 FOrcaSlicer 有意屏蔽、禁用或自动纠正的那些行为、以及原因。

@@ -2,37 +2,40 @@
 
 ## 下载
 
-各版本发布在仓库的 **Releases** 页面。每个版本提供 Windows 和 macOS 安装包：
+各版本发布在仓库的 **Releases** 页面。每个版本提供 Windows、macOS 和 Linux 安装包：
 
 | 包 | 文件 | 适用场景 |
 |---|---|---|
-| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
-| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.4.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.4-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
+| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
+| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.6.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
+| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage` | glibc 2.35 或更新的 64 位 Linux——单个独立文件。8.6.6 新增。 |
 
 > **下载链接：** https://github.com/jiyang1018/FOrcaSlicer/releases
 
-除 Windows 外还提供 macOS 版本（通用，Intel + Apple 芯片）。暂无 Linux 版本；如需请自行从源码编译。
+除 Windows 外还提供 macOS 版本（通用，Intel + Apple 芯片）；自 8.6.6 起另提供 Linux 版本，为单个 AppImage 文件。
 
 ### 校验下载文件
 
-每个发布版本都为 Windows 安装包列出 SHA-256 校验和。在 Windows 上可用以下命令比对：
+每个发布版本都为所有安装包列出 SHA-256 校验和。可用以下命令比对：
 
 ```
-certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.4.exe SHA256
+certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe SHA256   # Windows
+shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg                   # macOS
+sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage                           # Linux
 ```
 
 ### 保持最新
 
-自 8.6 起，FOrcaSlicer 会在启动时检查新版本，也可随时手动检查（**帮助 -> 检查更新**）——见 [首次启动](First-Launch.zh_CN)。它自己绝不会下载或安装任何东西；对话框只会在浏览器中打开发布页面。
+自 8.6 起，FOrcaSlicer 会在启动时检查新版本，也可随时手动检查（**帮助 -> 检查更新**）——见 [首次启动](First-Launch.zh_CN)。它自己绝不会下载或安装任何东西；对话框只会在浏览器中打开发布页面。Linux 版本暂不提示更新——请在 Releases 页面查看新版本。
 
 ---
 
 ## 系统要求
 
 - **打印机：** Snapmaker U1。FOrcaSlicer 未在任何其它机器上测试。
-- **操作系统：** Windows 10 或 11（64 位），或 macOS 12（Monterey）或更高。
-- FOrcaSlicer 使用自己的设置目录，与 Snapmaker Orca 并存而不冲突——Windows 上为 `%APPDATA%\FOrcaSlicer\`，macOS 上为 `~/Library/Application Support/FOrcaSlicer/`。
+- **操作系统：** Windows 10 或 11（64 位）、macOS 12（Monterey）或更高，或 glibc 2.35 或更新、带 FUSE 2 的 64 位 Linux（Ubuntu 22.04 及其它主流发行版的当前版本）。
+- FOrcaSlicer 使用自己的设置目录，与 Snapmaker Orca 并存而不冲突——Windows 上为 `%APPDATA%\FOrcaSlicer\`，macOS 上为 `~/Library/Application Support/FOrcaSlicer/`，Linux 上为 `~/.config/FOrcaSlicer/`。
 
 ---
 
@@ -74,6 +77,21 @@ xattr -dr com.apple.quarantine "/Applications/FOrcaSlicer.app"
 
 ---
 
+## 安装（Linux）
+
+Linux 版本是单个 AppImage 文件，无需安装。赋予执行权限后直接运行：
+
+```
+chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+./FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+```
+
+- 运行任何 AppImage 都需要 **FUSE 2**。在 Debian 和 Ubuntu 上即 `libfuse2` 软件包。
+- **极简系统上首次启动：**如果 FOrcaSlicer 因无法创建设置文件夹而启动失败，说明 `~/.config` 尚不存在。执行一次 `mkdir -p ~/.config` 即可。
+- 该 AppImage 在 Ubuntu 22.04 上构建，因此需要 glibc 2.35 或更新版本。
+
+---
+
 ## 从较早的 FOrcaSlicer 升级
 
 直接在现有版本上安装，或将新的便携版解压覆盖即可。你的预设和偏好设置都会保留。有几件事的沿用方式值得了解：
@@ -98,4 +116,6 @@ xattr -dr com.apple.quarantine "/Applications/FOrcaSlicer.app"
 
 **macOS：** 把**应用程序**中的 **FOrcaSlicer** 拖到废纸篓。
 
-无论哪种方式，你的设置目录都会被保留——Windows 上为 `%APPDATA%\FOrcaSlicer\`，macOS 上为 `~/Library/Application Support/FOrcaSlicer/`。删除该文件夹即可移除所有预设与偏好设置。
+**Linux：** 删除该 AppImage 文件即可。
+
+无论哪种方式，你的设置目录都会被保留——Windows 上为 `%APPDATA%\FOrcaSlicer\`，macOS 上为 `~/Library/Application Support/FOrcaSlicer/`，Linux 上为 `~/.config/FOrcaSlicer/`。删除该文件夹即可移除所有预设与偏好设置。

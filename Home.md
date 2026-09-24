@@ -10,7 +10,9 @@
 
 **Flexible OrcaSlicer** - a fork of Snapmaker OrcaSlicer for the Snapmaker U1, built around one idea: the U1 has four independent print heads, so stop making them all do the same job.FOrcaSlicer lets each of the four heads carry a different nozzle diameter and take a different role in the print - a fine nozzle on the visible outer wall, a coarse nozzle on everything behind it, and painted color applied as a surface layer instead of a solid volume of filament.
 
-**Current release: v2.3.2-fos.8.6.4.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+**Current release: v2.3.2-fos.8.6.6.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+
+> **New in 8.6.6:** FOrcaSlicer runs on Linux, and three right-click layout tools arrange many objects at once - Align to First, Distribute First to Last, and a support- and brim-aware Nest that packs parts by their real outline. See [Layout Tools](Layout-Tools) and [Download and Install](Download-and-Install).
 
 > **New in 8.6:** any filament can be mapped to any nozzle and is sliced for the nozzle it will actually print through, multi-material supply systems (multiACE) are supported, translucent filaments can be previewed, and a long-standing repaint loop that burned a CPU core is gone. Start with [Filament to Nozzle Map](Filament-to-Nozzle-Map) and [Supply Systems](Supply-Systems).
 
@@ -54,6 +56,9 @@ Wiring filaments to nozzles, the slicing guards that come with it, translucent f
 
 ### [Supply Systems](Supply-Systems)
 Telling FOrcaSlicer about a multi-material supply system (multiACE): modes, reading the machine, and sending to it.
+
+### [Layout Tools](Layout-Tools)
+Align to First, Distribute First to Last, and Nest - arranging several objects on the plate at once.
 
 ### [Technical Guardrails](Technical-Guardrails)
 The things FOrcaSlicer deliberately blocks, disables, or auto-corrects, and why.

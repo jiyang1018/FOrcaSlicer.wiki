@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.6.4**.
+Current as of **v2.3.2-fos.8.6.6**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -121,6 +121,32 @@ Printer profiles with 5 and 8 toolheads are verified in software only - preset a
 
 ---
 
+## Layout Tools
+
+### Nest does not revisit what it has placed
+Nest places objects one at a time and tries many orders within a few seconds, but it never moves an object it has already placed to make room for another. On a very full plate a person can sometimes still fit one more part by hand.
+
+**Status:** by design for now; a pass that nudges placed objects is a possible later improvement. See [Layout Tools](Layout-Tools).
+
+### Support and brim room is only exact after slicing
+Before a slice - or after any change that makes the last slice out of date - Nest estimates the support and brim of each object from the model and your settings, and says so in a notification. Tree support in particular can reach further than the estimate.
+
+**Workaround:** slice the plate, then Nest again.
+
+### A large part can be left off a plate it fits on
+Seen on one machine during a long session: repeated **Nest** runs left a large part off the plate, while the same project nested correctly after a fresh start.
+
+**Workaround:** restart FOrcaSlicer and Nest again.
+
+**Status:** under investigation.
+
+### The 0 Z distance check only runs when a setting changes
+The automatic 0 Z distance for a support interface in a different material ([Technical Guardrails](Technical-Guardrails)) runs when you change the support interface filament, the outer wall filament, Enable support, or raft layers in the settings. It is not re-checked when you change a filament's material type in the filament settings, or when an object's filaments are changed from the right-click **Unify Object Filaments** menu or the object table.
+
+**Workaround:** after such a change, check Top Z distance and Bottom Z distance under Support -> Advanced.
+
+---
+
 ## Presets and UI
 
 ### The Export G-code menu option bypasses the nozzle-size guard
@@ -157,8 +183,8 @@ The Snapmaker U1 firmware does not yet support printing with mixed nozzle sizes.
 
 ## Platform
 
-### No Linux build
-Windows and macOS builds are provided - the macOS build is a universal Intel + Apple Silicon DMG (macOS 12 Monterey or later). There is no Linux build yet; build from source.
+### Linux: new in 8.6.6, and no update notices yet
+Windows, macOS and Linux builds are provided - the macOS build is a universal Intel + Apple Silicon DMG (macOS 12 Monterey or later), the Linux build a single AppImage (glibc 2.35 or newer). The Linux build does not yet show update notices; check the Releases page for new versions. It is new, so please report distribution-specific problems. See [Download and Install](Download-and-Install).
 
 ### Snapmaker U1 only
 FOrcaSlicer is not tested against, and not intended for, any other printer.
@@ -218,4 +244,6 @@ In rough order of priority:
 | Layer-height-aware clamp on thick internal bridges | Under consideration |
 | Curved-surface Color Patch behavior | Under investigation |
 | Drag-and-drop shell registration | Low priority - cause unknown |
+| Linux build (AppImage) | **Done in 8.6.6** - update notices still to come |
+| Layout tools - align, distribute, nest | **Done in 8.6.6** |
 | Chinese localization of this wiki | Machine translated, human proof read |

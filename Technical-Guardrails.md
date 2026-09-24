@@ -123,6 +123,26 @@ On a uniform-nozzle machine "Default" behaves exactly as before, and none of thi
 
 ---
 
+## A Support Interface in a Different Material Gets 0 Z Distance
+
+**What you see:** When the **Support/raft interface** filament is a different material type from the object's outer wall filament - a PETG interface under a PLA part, for example - FOrcaSlicer sets **Top Z distance** and **Bottom Z distance** under **Support -> Advanced** to **0** and tells you so, naming both filaments and the values they had before.
+
+Before: the interface is on **Default**, and both Z distances are at 0.2 mm - one layer.
+
+![Support tab before: Support/raft interface on Default, Top Z distance and Bottom Z distance at 0.2 mm](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/support_z_distance_layer_height.png)
+
+After choosing a TPU interface under a PLA outer wall:
+
+![The Support Z distance changed message naming TPU and PLA and the previous 0.20 mm values, with Top Z distance and Bottom Z distance now 0](https://github.com/jiyang1018/FOrcaSlicer/wiki/images/technical_guardrails/support_z_distance_zero.png)
+
+**Why:** A support interface in a second material is a release layer. It separates from the part because the two materials do not bond, so it has to touch the part - any Z gap only makes the underside rougher. With the same material on both sides the gap is what makes the support removable, so it stays.
+
+**When it happens:** when you change the support interface filament, the outer wall filament, **Enable support**, or the raft layers - in the global process settings or in an object's own settings - while support or a raft is on. It compares the material type (PLA, PETG, ...), not the filament slot: two slots of the same material do not trigger it, and the interface's **Default** (no tool change) never does. If both gaps are already 0 nothing is shown.
+
+**Want a gap anyway?** Set the two values back after the message. The check only runs when one of the settings above changes.
+
+---
+
 ## Nozzle Arrangement Must Be Verified Before Printing
 
 **What you see:** After slicing a mixed-nozzle plate, the **Print** and **Export G-code file** buttons - and **Send to multiACE** when a supply system is configured - stay disabled until you click **Verify nozzle sizes** and confirm that the arrangement shown on screen matches the nozzles physically installed on your printer. Since 8.6.3 a **Verified until restart** checkbox below the Verify button keeps the confirmation for the rest of the session; switching to a different printer profile clears it, because a verification vouches for *that* profile only.
