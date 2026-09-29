@@ -10,7 +10,9 @@
 
 **Flexible OrcaSlicer** - a fork of Snapmaker OrcaSlicer for the Snapmaker U1, built around one idea: the U1 has four independent print heads, so stop making them all do the same job.FOrcaSlicer lets each of the four heads carry a different nozzle diameter and take a different role in the print - a fine nozzle on the visible outer wall, a coarse nozzle on everything behind it, and painted color applied as a surface layer instead of a solid volume of filament.
 
-**Current release: v2.3.2-fos.8.6.6.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+**Current release: v2.3.2-fos.8.6.7.** See [Release Notes](Release-Notes) and [Download and Install](Download-and-Install).
+
+> **New in 8.6.7:** a **Hide online models** checkbox on the Home page stops the recommended models and their thumbnails from downloading, the first launch after the computer has been idle is much faster, and a prime tower that went missing in Prepare when the second filament was used only for the inner wall is fixed. See [First Launch](First-Launch) and [Release Notes](Release-Notes).
 
 > **New in 8.6.6:** FOrcaSlicer runs on Linux, and three right-click layout tools arrange many objects at once - Align to First, Distribute First to Last, and a support- and brim-aware Nest that packs parts by their real outline. See [Layout Tools](Layout-Tools) and [Download and Install](Download-and-Install).
 

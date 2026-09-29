@@ -1,6 +1,6 @@
 # Known Limitations
 
-Current as of **v2.3.2-fos.8.6.6**.
+Current as of **v2.3.2-fos.8.6.7**.
 
 This is a complete list, including items with no fix scheduled. Where a workaround exists, it is given. Nothing here is a crash - every item below is a limitation you can work around or live with.
 
@@ -156,6 +156,11 @@ The **Verify nozzle sizes** check gates the **Print** and **Export G-code file**
 
 **Status:** a minor fix to gate the menu option is planned.
 
+### Hide online models needs a Home page FOrcaSlicer recognises
+The Home page is a separate web component that can be updated on its own. The **Hide online models** checkbox is added to the Home page version each FOrcaSlicer release ships with. If an update ever replaces the Home page with a version FOrcaSlicer does not recognise, the checkbox does not appear and the online models show as usual.
+
+**Status:** supporting a new Home page version needs a FOrcaSlicer update.
+
 ---
 
 ## Installation
@@ -246,4 +251,6 @@ In rough order of priority:
 | Drag-and-drop shell registration | Low priority - cause unknown |
 | Linux build (AppImage) | **Done in 8.6.6** - update notices still to come |
 | Layout tools - align, distribute, nest | **Done in 8.6.6** |
+| Hide online models on the Home page | **Done in 8.6.7** |
+| Faster first launch after the computer has been idle | **Done in 8.6.7** |
 | Chinese localization of this wiki | Machine translated, human proof read |

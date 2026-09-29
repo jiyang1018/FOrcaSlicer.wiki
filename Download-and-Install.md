@@ -6,10 +6,10 @@ Builds are published on the **Releases** page of the repository. Each version pr
 
 | Package | File | Use when |
 |---|---|---|
-| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
-| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.6.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
-| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage` | 64-bit Linux with glibc 2.35 or newer - a single self-contained file. New in 8.6.6. |
+| **Windows installer** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.7.exe` | Windows - normal use. Registers file associations and creates a desktop shortcut. |
+| **Windows portable** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.7.zip` | Windows - running from a USB drive, or keeping FOrcaSlicer isolated from an existing install. |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.7-macos-universal.dmg` | macOS 12 (Monterey) or later, Intel or Apple Silicon - a universal build. |
+| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage` | 64-bit Linux with glibc 2.35 or newer - a single self-contained file. New in 8.6.6. |
 
 > **Download link:** https://github.com/jiyang1018/FOrcaSlicer/releases
 
@@ -20,9 +20,9 @@ There is a macOS build (universal, Intel + Apple Silicon) alongside Windows, and
 Each release lists SHA-256 checksums for every package. Compare with:
 
 ```
-certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe SHA256   # Windows
-shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg                   # macOS
-sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage                           # Linux
+certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.7.exe SHA256   # Windows
+shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.7-macos-universal.dmg                   # macOS
+sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage                           # Linux
 ```
 
 ### Staying up to date
@@ -82,8 +82,8 @@ Alternatively, try to open the app, then go to **System Settings -> Privacy & Se
 The Linux build is a single AppImage - nothing to install. Make it executable and run it:
 
 ```
-chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
-./FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage
+./FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage
 ```
 
 - **FUSE 2** is needed to run any AppImage. On Debian and Ubuntu it is the `libfuse2` package.

@@ -10,7 +10,9 @@
 
 **Flexible OrcaSlicer** —— Snapmaker OrcaSlicer 面向 Snapmaker U1 的一个分支，核心理念只有一个： U1 有四个独立的工作头，别再让它们做同样的事。FOrcaSlicer 让四个工作头各自搭载不同的挤出口直径、在打印中承担不同的角色——用细口打印可见的外墙，用粗口打印其它，把涂色作为表层而非整块耗材实体来施加。
 
-**当前版本：v2.3.2-fos.8.6.6。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
+**当前版本：v2.3.2-fos.8.6.7。**参见 [版本说明](Release-Notes.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
+
+> **8.6.7 新增：**主页新增**隐藏在线模型**复选框，勾选后不再下载推荐模型及其缩略图；电脑闲置后的首次启动大幅加快；修复了第二种耗材只用于内墙时准备页不显示擦塔的问题。参见 [首次启动](First-Launch.zh_CN) 与 [版本说明](Release-Notes.zh_CN)。
 
 > **8.6.6 新增：**FOrcaSlicer 现已支持 Linux；三个右键布局工具可一次排列多个对象——对齐到首个、首尾之间均匀分布，以及按真实轮廓排放、计入支撑和加固边沿的排样。参见 [布局工具](Layout-Tools.zh_CN) 与 [下载与安装](Download-and-Install.zh_CN)。
 

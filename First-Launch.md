@@ -145,6 +145,19 @@ Before you print, make sure the hardware matches: see [Before You Print](Before-
 
 ---
 
+## 7. Hiding Online Models on the Home Page
+
+Since 8.6.7, the **Recommended for You** section on the Home page has a **Hide online models** checkbox to the right of its refresh button.
+
+- **Ticked:** FOrcaSlicer stops downloading the recommended model list and its thumbnails, and the section shows a short notice instead. The change is immediate.
+- **Unticked:** the models load again right away.
+
+The setting is remembered for the next launch. It affects only that section - **My Devices**, **Recent Files** and signing in work the same either way.
+
+Hiding the models saves the download and makes the Home page quieter. It does not noticeably change memory use or launch time; the Home page itself still loads.
+
+---
+
 ## Drag-and-Drop May Not Work Until First Run
 
 On a clean machine that has never had OrcaSlicer installed, dragging an STL onto the FOrcaSlicer window may do nothing. Opening the file from **File -> Import** works normally. Running stock OrcaSlicer once registers the shell handler and might fix drag-and-drop. This is a known installer issue - see [Known Limitations](Known-Limitations).

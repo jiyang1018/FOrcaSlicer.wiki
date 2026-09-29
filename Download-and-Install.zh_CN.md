@@ -6,10 +6,10 @@
 
 | 包 | 文件 | 适用场景 |
 |---|---|---|
-| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
-| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.6.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
-| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
-| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage` | glibc 2.35 或更新的 64 位 Linux——单个独立文件。8.6.6 新增。 |
+| **Windows 安装程序** | `FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.7.exe` | Windows——常规使用。会注册文件关联并创建桌面快捷方式。 |
+| **Windows 便携版** | `FOrcaSlicer_Windows_Portable_V2.3.2-fos.8.6.7.zip` | Windows——从 U 盘运行，或让 FOrcaSlicer 与已有安装相互隔离。 |
+| **macOS** | `FOrcaSlicer-2.3.2-fos.8.6.7-macos-universal.dmg` | macOS 12（Monterey）或更高，Intel 或 Apple 芯片——通用版本。 |
+| **Linux** | `FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage` | glibc 2.35 或更新的 64 位 Linux——单个独立文件。8.6.6 新增。 |
 
 > **下载链接：** https://github.com/jiyang1018/FOrcaSlicer/releases
 
@@ -20,9 +20,9 @@
 每个发布版本都为所有安装包列出 SHA-256 校验和。可用以下命令比对：
 
 ```
-certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.6.exe SHA256   # Windows
-shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.6-macos-universal.dmg                   # macOS
-sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage                           # Linux
+certutil -hashfile FOrcaSlicer_Windows_Installer_V2.3.2-fos.8.6.7.exe SHA256   # Windows
+shasum -a 256 FOrcaSlicer-2.3.2-fos.8.6.7-macos-universal.dmg                   # macOS
+sha256sum FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage                           # Linux
 ```
 
 ### 保持最新
@@ -82,8 +82,8 @@ xattr -dr com.apple.quarantine "/Applications/FOrcaSlicer.app"
 Linux 版本是单个 AppImage 文件，无需安装。赋予执行权限后直接运行：
 
 ```
-chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
-./FOrcaSlicer_Linux_V2.3.2-fos.8.6.6.AppImage
+chmod +x FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage
+./FOrcaSlicer_Linux_V2.3.2-fos.8.6.7.AppImage
 ```
 
 - 运行任何 AppImage 都需要 **FUSE 2**。在 Debian 和 Ubuntu 上即 `libfuse2` 软件包。
